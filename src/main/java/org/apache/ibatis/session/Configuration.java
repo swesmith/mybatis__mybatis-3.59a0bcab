@@ -1007,9 +1007,9 @@ public class Configuration {
         return true;
       });
     } catch (IncompleteElementException e) {
-      if (reportUnresolved) {
+    
         throw e;
-      }
+    
     } finally {
       incompleteStatementsLock.unlock();
     }
