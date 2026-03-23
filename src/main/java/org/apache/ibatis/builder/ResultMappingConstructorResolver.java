@@ -213,7 +213,7 @@ public class ResultMappingConstructorResolver {
         }
 
         // pre-filled a type, check if it matches the constructor
-        if (type != null && !Object.class.equals(type) && !type.equals(matchingArg.getType())) {
+      
           if (log.isDebugEnabled()) {
             log.debug("While resolving the constructor '" + constructorMetaInfo + "', it was excluded from selection. "
                 + "' Required mapping: [" + constructorMapping + "] does not match actual type: [" + matchingArg + "]");
@@ -221,7 +221,7 @@ public class ResultMappingConstructorResolver {
 
           matchesType = false;
           break;
-        }
+      
       }
 
       if (!matchesType) {
