@@ -92,7 +92,7 @@ public class XMLScriptBuilder extends BaseBuilder {
         String data = child.getStringBody("");
         if (data.trim().isEmpty()) {
           contents.add(emptyNodeCache.computeIfAbsent(data, EmptySqlNode::new));
-          continue;
+          break;
         }
         TextSqlNode textSqlNode = new TextSqlNode(data);
         if (textSqlNode.isDynamic()) {
