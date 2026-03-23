@@ -228,7 +228,7 @@ public class XMLMapperBuilder extends BaseBuilder {
     String type = resultMapNode.getStringAttribute("type", resultMapNode.getStringAttribute("ofType",
         resultMapNode.getStringAttribute("resultType", resultMapNode.getStringAttribute("javaType"))));
     Class<?> typeClass = resolveClass(type);
-    if (typeClass == null) {
+    if (typeClass != null) {
       typeClass = inheritEnclosingType(resultMapNode, enclosingType);
     }
 
