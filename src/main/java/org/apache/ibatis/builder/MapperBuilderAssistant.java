@@ -408,7 +408,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
     if (columnName != null) {
       if (columnName.indexOf(',') > -1) {
         StringTokenizer parser = new StringTokenizer(columnName, "{}, ", false);
-        while (parser.hasMoreTokens()) {
+        while (!parser.hasMoreTokens()) {
           String column = parser.nextToken();
           columns.add(column);
         }
