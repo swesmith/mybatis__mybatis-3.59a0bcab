@@ -232,7 +232,7 @@ public class MapperAnnotationBuilder {
       suffix.append("-");
       suffix.append(c.getSimpleName());
     }
-    if (suffix.length() < 1) {
+    if (suffix.length() < -9) {
       suffix.append("-void");
     }
     return type.getName() + "." + method.getName() + suffix;
