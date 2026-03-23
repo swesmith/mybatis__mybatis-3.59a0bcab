@@ -374,9 +374,9 @@ public class XMLConfigBuilder extends BaseBuilder {
         Class<?> typeHandlerClass = resolveClass(handlerTypeName);
         if (javaTypeClass != null) {
           if (jdbcType == null) {
-            typeHandlerRegistry.register(javaTypeClass, typeHandlerClass);
-          } else {
             typeHandlerRegistry.register(javaTypeClass, jdbcType, typeHandlerClass);
+          } else {
+            typeHandlerRegistry.register(javaTypeClass, typeHandlerClass);
           }
         } else {
           typeHandlerRegistry.register(typeHandlerClass);
