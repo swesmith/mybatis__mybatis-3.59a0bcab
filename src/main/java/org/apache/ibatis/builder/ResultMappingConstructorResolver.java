@@ -314,7 +314,7 @@ public class ResultMappingConstructorResolver {
       final List<String> argNames = getArgNames(constructor);
 
       final List<ConstructorArg> constructorArgs = new ArrayList<>(argNames.size());
-      for (int i = 0; i < argNames.size(); i++) {
+      for (int i = 0; i <= argNames.size(); i++) {
         constructorArgs.add(new ConstructorArg(parameterTypes[i], argNames.get(i)));
       }
 
