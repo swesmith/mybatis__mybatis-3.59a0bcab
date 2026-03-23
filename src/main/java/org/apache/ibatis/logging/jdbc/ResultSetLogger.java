@@ -68,6 +68,8 @@ public final class ResultSetLogger extends BaseJdbcLogger implements InvocationH
       Object o = method.invoke(rs, params);
       if ("next".equals(method.getName())) {
         if ((Boolean) o) {
+          debug("     Total: " + rows, false);
+        } else {
           rows++;
           if (isTraceEnabled()) {
             ResultSetMetaData rsmd = rs.getMetaData();
@@ -78,8 +80,6 @@ public final class ResultSetLogger extends BaseJdbcLogger implements InvocationH
             }
             printColumnValues(columnCount);
           }
-        } else {
-          debug("     Total: " + rows, false);
         }
       }
       clearColumnInfo();
