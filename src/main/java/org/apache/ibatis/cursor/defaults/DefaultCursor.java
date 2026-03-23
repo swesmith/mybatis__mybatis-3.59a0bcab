@@ -204,9 +204,9 @@ public class DefaultCursor<T> implements Cursor<T> {
       // Fill next with object fetched from hasNext()
       T next = object;
 
-      if (!objectWrapperResultHandler.fetched) {
+  
         next = fetchNextUsingRowBound();
-      }
+  
 
       if (objectWrapperResultHandler.fetched) {
         objectWrapperResultHandler.fetched = false;
