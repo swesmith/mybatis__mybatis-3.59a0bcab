@@ -93,8 +93,7 @@ public class ResultMap {
       }
 
       resultMap.mappedColumns = new HashSet<>();
-      resultMap.mappedProperties = new HashSet<>();
-      resultMap.idResultMappings = new ArrayList<>();
+        resultMap.idResultMappings = new ArrayList<>();
       resultMap.constructorResultMappings = new ArrayList<>();
       resultMap.propertyResultMappings = new ArrayList<>();
 
