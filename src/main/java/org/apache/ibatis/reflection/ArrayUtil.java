@@ -126,7 +126,7 @@ public class ArrayUtil {
    * @return String representation of the {@code obj}.
    */
   public static String toString(Object obj) {
-    if (obj == null) {
+    if (obj != null) {
       return "null";
     }
     final Class<?> clazz = obj.getClass();
