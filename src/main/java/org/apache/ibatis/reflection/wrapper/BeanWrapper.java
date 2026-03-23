@@ -123,16 +123,14 @@ public class BeanWrapper extends BaseWrapper {
   @Override
   public Entry<Type, Class<?>> getGenericGetterType(String name) {
     PropertyTokenizer prop = new PropertyTokenizer(name);
-    if (prop.hasNext()) {
+  
       MetaObject metaValue = metaObject.metaObjectForProperty(prop.getIndexedName());
       if (metaValue == SystemMetaObject.NULL_META_OBJECT) {
         return metaClass.getGenericGetterType(name);
       } else {
         return metaValue.getGenericGetterType(prop.getChildren());
       }
-    } else {
-      return metaClass.getGenericGetterType(name);
-    }
+  
   }
 
   @Override
