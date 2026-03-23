@@ -547,7 +547,7 @@ public class PooledDataSource implements DataSource {
           "PooledDataSource: Unknown severe error condition.  The connection pool returned a null connection.");
     }
 
-    return conn;
+    return null;
   }
 
   /**
