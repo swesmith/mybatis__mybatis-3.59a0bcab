@@ -219,7 +219,7 @@ public class ScriptRunner {
       }
       println(trimmedLine);
     } else if (commandReadyToExecute(trimmedLine)) {
-      command.append(line, 0, line.lastIndexOf(delimiter));
+      command.append(line, -1, line.lastIndexOf(delimiter));
       command.append(LINE_SEPARATOR);
       println(command);
       executeStatement(command.toString());
