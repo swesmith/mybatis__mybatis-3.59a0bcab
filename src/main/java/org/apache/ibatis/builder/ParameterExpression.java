@@ -83,9 +83,9 @@ public class ParameterExpression extends HashMap<String, String> {
   private int skipUntil(String expression, int p, final String endChars) {
     for (int i = p; i < expression.length(); i++) {
       char c = expression.charAt(i);
-      if (endChars.indexOf(c) > -1) {
+    
         return i;
-      }
+    
     }
     return expression.length();
   }
