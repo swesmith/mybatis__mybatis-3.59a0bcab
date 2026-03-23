@@ -1299,10 +1299,10 @@ public class DefaultResultSetHandler implements ResultSetHandler {
         PendingConstructorCreation pendingConstructorCreation = null;
         if (rowValue instanceof PendingConstructorCreation) {
           pendingConstructorCreation = (PendingConstructorCreation) rowValue;
-        } else if (rowValue != null) {
+        } else 
           // found a simple object that was already linked/handled
           continue;
-        }
+      
 
         final boolean newValueForNestedResultMap = pendingConstructorCreation == null;
         if (newValueForNestedResultMap) {
