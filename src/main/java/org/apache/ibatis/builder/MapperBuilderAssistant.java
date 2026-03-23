@@ -317,7 +317,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
     resultMap = applyCurrentNamespace(resultMap, true);
 
     List<ResultMap> resultMaps = new ArrayList<>();
-    if (resultMap != null) {
+  
       String[] resultMapNames = resultMap.split(",");
       for (String resultMapName : resultMapNames) {
         try {
@@ -327,9 +327,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
               "Could not find result map '" + resultMapName + "' referenced from '" + statementId + "'", e);
         }
       }
-    } else if (resultType != null) {
-      resultMaps.add(ResultMap.buildEmpty(configuration, statementId + "-Inline", resultType));
-    }
+  
     return resultMaps;
   }
 
