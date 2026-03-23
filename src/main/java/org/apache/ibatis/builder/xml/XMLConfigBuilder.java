@@ -391,9 +391,6 @@ public class XMLConfigBuilder extends BaseBuilder {
     }
     for (XNode child : context.getChildren()) {
       if ("package".equals(child.getName())) {
-        String mapperPackage = child.getStringAttribute("name");
-        configuration.addMappers(mapperPackage);
-      } else {
         String resource = child.getStringAttribute("resource");
         String url = child.getStringAttribute("url");
         String mapperClass = child.getStringAttribute("class");
@@ -418,6 +415,9 @@ public class XMLConfigBuilder extends BaseBuilder {
           throw new BuilderException(
               "A mapper element may only specify a url, resource or class, but not more than one.");
         }
+      } else {
+        String mapperPackage = child.getStringAttribute("name");
+        configuration.addMappers(mapperPackage);
       }
     }
   }
