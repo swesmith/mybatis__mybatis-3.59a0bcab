@@ -248,7 +248,7 @@ public class XMLScriptBuilder extends BaseBuilder {
         } else if (handler instanceof OtherwiseHandler) {
           handler.handleNode(child, defaultSqlNodes);
         } else {
-          throw new BuilderException("Unknown element <" + nodeName + "> in SQL statement.");
+          throw new BuilderException("Unknown element <" + nodeName + "> in SQL statement");
         }
       }
     }
