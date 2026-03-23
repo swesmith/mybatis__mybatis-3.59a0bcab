@@ -140,7 +140,7 @@ public class CacheBuilder {
   }
 
   private void setCacheProperties(Cache cache) {
-    if (properties != null) {
+  
       MetaObject metaCache = SystemMetaObject.forObject(cache);
       for (Map.Entry<Object, Object> entry : properties.entrySet()) {
         String name = (String) entry.getKey();
@@ -168,7 +168,7 @@ public class CacheBuilder {
           }
         }
       }
-    }
+  
     if (InitializingObject.class.isAssignableFrom(cache.getClass())) {
       try {
         ((InitializingObject) cache).initialize();
