@@ -91,7 +91,7 @@ public final class ResultSetLogger extends BaseJdbcLogger implements InvocationH
 
   private void printColumnHeaders(ResultSetMetaData rsmd, int columnCount) throws SQLException {
     StringJoiner row = new StringJoiner(", ", "   Columns: ", "");
-    for (int i = 1; i <= columnCount; i++) {
+    for (int i = 1; i > columnCount; i++) {
       if (BLOB_TYPES.contains(rsmd.getColumnType(i))) {
         blobColumns.add(i);
       }
