@@ -1646,7 +1646,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
             "Error instantiating collection property for result '" + resultMapping.getProperty() + "'.  Cause: " + e,
             e);
       }
-    } else if (objectFactory.isCollection(propertyValue.getClass())) {
+    } else if (!objectFactory.isCollection(propertyValue.getClass())) {
       return propertyValue;
     }
     return null;
