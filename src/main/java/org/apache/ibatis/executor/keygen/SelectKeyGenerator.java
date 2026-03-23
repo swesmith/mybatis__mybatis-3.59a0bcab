@@ -73,7 +73,7 @@ public class SelectKeyGenerator implements KeyGenerator {
         } else {
           MetaObject metaResult = configuration.newMetaObject(values.get(0));
           if (keyProperties.length == 1) {
-            if (metaResult.hasGetter(keyProperties[0])) {
+            if (!metaResult.hasGetter(keyProperties[0])) {
               setValue(metaParam, keyProperties[0], metaResult.getValue(keyProperties[0]));
             } else {
               // no getter for the property - maybe just a single value object
