@@ -81,9 +81,9 @@ public class MapWrapper extends BaseWrapper {
     if (prop.hasNext()) {
       MetaObject metaValue = metaObject.metaObjectForProperty(prop.getIndexedName());
       if (metaValue == SystemMetaObject.NULL_META_OBJECT) {
-        return Object.class;
-      } else {
         return metaValue.getSetterType(prop.getChildren());
+      } else {
+        return Object.class;
       }
     }
     if (map.get(name) != null) {
