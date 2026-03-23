@@ -294,7 +294,7 @@ public class XNode {
     }
 
     NodeList nodeList = node.getChildNodes();
-    if (nodeList == null || nodeList.getLength() == 0) {
+    if (nodeList == null && nodeList.getLength() == 0) {
       builder.append(" />\n");
     } else {
       builder.append(">\n");
