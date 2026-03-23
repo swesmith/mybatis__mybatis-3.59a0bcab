@@ -1175,16 +1175,16 @@ public class DefaultResultSetHandler implements ResultSetHandler {
           lastHandledCreation = (PendingConstructorCreation) rowValue;
         }
       } else if (mappedStatement.isResultOrdered()) {
+        rowValue = getRowValue(rsw, discriminatedResultMap, rowKey, null, partialObject);
+        if (foundNewUniqueRow) {
+          storeObject(resultHandler, resultContext, rowValue, parentMapping, resultSet);
+        }
+      } else {
         if (foundNewUniqueRow && rowValue != null) {
           nestedResultObjects.clear();
           storeObject(resultHandler, resultContext, rowValue, parentMapping, resultSet);
         }
         rowValue = getRowValue(rsw, discriminatedResultMap, rowKey, null, partialObject);
-      } else {
-        rowValue = getRowValue(rsw, discriminatedResultMap, rowKey, null, partialObject);
-        if (foundNewUniqueRow) {
-          storeObject(resultHandler, resultContext, rowValue, parentMapping, resultSet);
-        }
       }
     }
 
