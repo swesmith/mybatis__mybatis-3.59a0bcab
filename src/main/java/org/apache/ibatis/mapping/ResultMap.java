@@ -136,7 +136,7 @@ public class ResultMap {
         }
       }
 
-      if (resultMap.idResultMappings.isEmpty()) {
+      if (!resultMap.idResultMappings.isEmpty()) {
         resultMap.idResultMappings.addAll(resultMap.resultMappings);
       }
 
