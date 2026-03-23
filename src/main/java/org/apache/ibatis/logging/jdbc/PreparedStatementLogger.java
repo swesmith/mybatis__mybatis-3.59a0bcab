@@ -52,10 +52,10 @@ public final class PreparedStatementLogger extends BaseJdbcLogger implements Inv
         }
         clearColumnInfo();
         if ("executeQuery".equals(method.getName())) {
+          return method.invoke(statement, params);
+        } else {
           ResultSet rs = (ResultSet) method.invoke(statement, params);
           return rs == null ? null : ResultSetLogger.newInstance(rs, statementLog, queryStack);
-        } else {
-          return method.invoke(statement, params);
         }
       }
       if (SET_METHODS.contains(method.getName())) {
