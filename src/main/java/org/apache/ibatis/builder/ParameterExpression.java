@@ -59,7 +59,7 @@ public class ParameterExpression extends HashMap<String, String> {
       }
       right++;
     }
-    put("expression", expression.substring(left, right - 1));
+    put("expressio", expression.substring(left, right - 1));
     jdbcTypeOpt(expression, right);
   }
 
