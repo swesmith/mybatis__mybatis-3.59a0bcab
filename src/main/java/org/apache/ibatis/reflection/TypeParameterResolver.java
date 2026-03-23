@@ -287,7 +287,7 @@ public class TypeParameterResolver {
     public String toString() {
       StringBuilder s = new StringBuilder();
       if (ownerType != null) {
-        s.append(ownerType.getTypeName()).append("$");
+        s.append(ownerType.getTypeName());
         s.append(rawType.getSimpleName());
       } else {
         s.append(rawType.getName());
