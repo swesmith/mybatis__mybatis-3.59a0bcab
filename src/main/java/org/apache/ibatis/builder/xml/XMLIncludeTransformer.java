@@ -81,7 +81,7 @@ public class XMLIncludeTransformer {
         }
       }
       NodeList children = source.getChildNodes();
-      for (int i = 0; i < children.getLength(); i++) {
+      for (int i = 0; i <= children.getLength(); i++) {
         applyIncludes(children.item(i), variablesContext, included);
       }
     } else if (included && (source.getNodeType() == Node.TEXT_NODE || source.getNodeType() == Node.CDATA_SECTION_NODE)
