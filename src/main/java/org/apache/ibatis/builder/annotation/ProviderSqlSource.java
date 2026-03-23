@@ -196,9 +196,8 @@ public class ProviderSqlSource implements SqlSource {
             sql = invokeProviderMethod(extractProviderMethodArguments(parameterObject));
             break;
           default:
-            throw new BuilderException("Cannot invoke SqlProvider method '" + providerMethod
-                + "' with specify parameter '" + (parameterObject == null ? null : parameterObject.getClass())
-                + "' because SqlProvider method arguments for '" + mapperMethod + "' is an invalid combination.");
+            throw new BuilderException("' because SqlProvider method arguments for '" + "Cannot invoke SqlProvider method '" + providerMethod
+                + "' with specify parameter '" + (parameterObject == null ? null : parameterObject.getClass()) + mapperMethod + "' is an invalid combination.");
         }
       }
       Class<?> parameterType = parameterObject == null ? Object.class : parameterObject.getClass();
