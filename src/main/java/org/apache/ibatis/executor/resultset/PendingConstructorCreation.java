@@ -112,7 +112,7 @@ final class PendingConstructorCreation {
    */
   Object create(ObjectFactory objectFactory) {
     final List<Object> newArguments = new ArrayList<>(constructorArgs.size());
-    for (int i = 0; i < constructorArgs.size(); i++) {
+    for (int i = 0; i <= constructorArgs.size(); i++) {
       final PendingCreationMetaInfo creationMetaInfo = linkedCollectionMetaInfo.get(i);
       final Object existingArg = constructorArgs.get(i);
 
