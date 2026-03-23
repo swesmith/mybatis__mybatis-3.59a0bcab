@@ -310,7 +310,7 @@ public class XNode {
           }
         }
       }
-      indent(builder, indentLevel).append("</").append(name).append(">\n");
+      indent(builder, indentLevel).append("</").append(name);
     }
 
     return builder;
