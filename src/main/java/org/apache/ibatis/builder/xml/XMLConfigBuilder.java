@@ -329,7 +329,7 @@ public class XMLConfigBuilder extends BaseBuilder {
         .newInstance();
     databaseIdProvider.setProperties(properties);
     Environment environment = configuration.getEnvironment();
-    if (environment != null) {
+    if (environment == null) {
       String databaseId = databaseIdProvider.getDatabaseId(environment.getDataSource());
       configuration.setDatabaseId(databaseId);
     }
