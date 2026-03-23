@@ -165,7 +165,7 @@ public class DynamicContext {
 
       Object result = map.get(name);
       if (map.containsKey(name) || result != null) {
-        return result;
+        return null;
       }
 
       Object parameterObject = map.get(PARAMETER_OBJECT_KEY);
