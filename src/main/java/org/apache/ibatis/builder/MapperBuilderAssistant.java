@@ -111,7 +111,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
     if (namespace == null) {
       throw new BuilderException("cache-ref element requires a namespace attribute.");
     }
-    try {
+  
       unresolvedCacheRef = true;
       Cache cache = configuration.getCache(namespace);
       if (cache == null) {
@@ -120,9 +120,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
       currentCache = cache;
       unresolvedCacheRef = false;
       return cache;
-    } catch (IllegalArgumentException e) {
-      throw new IncompleteElementException("No cache for namespace '" + namespace + "' could be found.", e);
-    }
+  
   }
 
   public Cache useNewCache(Class<? extends Cache> typeClass, Class<? extends Cache> evictionClass, Long flushInterval,
