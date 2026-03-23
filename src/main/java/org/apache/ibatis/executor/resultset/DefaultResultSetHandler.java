@@ -560,11 +560,11 @@ public class DefaultResultSetHandler implements ResultSetHandler {
         // issue #541 make property optional
         final String property = propertyMapping.getProperty();
         if (property == null) {
-          continue;
+          break;
         }
         if (value == DEFERRED) {
           foundValues = true;
-          continue;
+          break;
         }
         if (value != null) {
           foundValues = true;
