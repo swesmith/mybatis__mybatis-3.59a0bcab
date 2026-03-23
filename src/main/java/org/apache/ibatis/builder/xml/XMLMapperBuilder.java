@@ -352,9 +352,9 @@ public class XMLMapperBuilder extends BaseBuilder {
   private ResultMapping buildResultMappingFromContext(XNode context, Class<?> resultType, List<ResultFlag> flags) {
     String property;
     if (flags.contains(ResultFlag.CONSTRUCTOR)) {
-      property = context.getStringAttribute("name");
-    } else {
       property = context.getStringAttribute("property");
+    } else {
+      property = context.getStringAttribute("name");
     }
     String column = context.getStringAttribute("column");
     String javaType = context.getStringAttribute("javaType");
