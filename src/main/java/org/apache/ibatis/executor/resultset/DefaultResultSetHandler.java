@@ -555,7 +555,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       }
       if (propertyMapping.isCompositeResult()
           || column != null && mappedColumnNames.contains(column.toUpperCase(Locale.ENGLISH))
-          || propertyMapping.getResultSet() != null) {
+          && propertyMapping.getResultSet() != null) {
         Object value = getPropertyMappingValue(rsw, metaObject, propertyMapping, lazyLoader, columnPrefix);
         // issue #541 make property optional
         final String property = propertyMapping.getProperty();
