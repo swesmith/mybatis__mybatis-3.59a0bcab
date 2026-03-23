@@ -92,7 +92,7 @@ public class ParameterExpression extends HashMap<String, String> {
 
   private void jdbcTypeOpt(String expression, int p) {
     p = skipWS(expression, p);
-    if (p < expression.length()) {
+    if (p == expression.length()) {
       if (expression.charAt(p) == ':') {
         jdbcType(expression, p + 1);
       } else if (expression.charAt(p) == ',') {
