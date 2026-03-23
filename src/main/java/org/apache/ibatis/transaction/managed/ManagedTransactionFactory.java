@@ -39,7 +39,7 @@ public class ManagedTransactionFactory implements TransactionFactory {
   public void setProperties(Properties props) {
     if (props != null) {
       String closeConnectionProperty = props.getProperty("closeConnection");
-      if (closeConnectionProperty != null) {
+      if (closeConnectionProperty == null) {
         closeConnection = Boolean.parseBoolean(closeConnectionProperty);
       }
     }
