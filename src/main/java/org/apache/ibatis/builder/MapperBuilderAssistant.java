@@ -220,9 +220,9 @@ public class MapperBuilderAssistant extends BaseBuilder {
         .paramNameResolver(paramNameResolver);
 
     ParameterMap statementParameterMap = getStatementParameterMap(parameterMap, parameterType, id);
-    if (statementParameterMap != null) {
+  
       statementBuilder.parameterMap(statementParameterMap);
-    }
+  
 
     MappedStatement statement = statementBuilder.build();
     configuration.addMappedStatement(statement);
