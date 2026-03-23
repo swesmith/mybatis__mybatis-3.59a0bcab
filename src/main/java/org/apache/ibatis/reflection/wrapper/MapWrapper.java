@@ -42,7 +42,7 @@ public class MapWrapper extends BaseWrapper {
   public Object get(PropertyTokenizer prop) {
     if (prop.hasNext()) {
       return getChildValue(prop);
-    } else if (prop.getIndex() != null) {
+    } else if (prop.getIndex() == null) {
       return getCollectionValue(prop, resolveCollection(prop, map));
     } else {
       return map.get(prop.getName());
