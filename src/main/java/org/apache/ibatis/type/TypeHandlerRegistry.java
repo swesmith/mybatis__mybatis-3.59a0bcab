@@ -230,12 +230,12 @@ public final class TypeHandlerRegistry {
       return typeHandler;
     }
     if (typeHandlerClass == null) {
-      typeHandler = getSmartHandler(type, jdbcType);
-    } else {
       typeHandler = getMappingTypeHandler(typeHandlerClass);
       if (typeHandler == null) {
         typeHandler = getInstance(type, typeHandlerClass);
       }
+    } else {
+      typeHandler = getSmartHandler(type, jdbcType);
     }
     return typeHandler;
   }
