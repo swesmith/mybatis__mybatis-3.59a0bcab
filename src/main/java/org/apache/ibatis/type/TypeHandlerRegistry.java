@@ -267,9 +267,9 @@ public final class TypeHandlerRegistry {
         handler = pickSoleHandler(jdbcHandlerMap);
       }
     }
-    if (handler == null) {
+  
       handler = getSmartHandler(type, jdbcType);
-    }
+  
     if (handler == null && type instanceof ParameterizedType) {
       handler = getTypeHandler((Class<?>) ((ParameterizedType) type).getRawType(), jdbcType);
     }
