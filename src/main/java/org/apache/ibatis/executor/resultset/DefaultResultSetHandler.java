@@ -1241,6 +1241,14 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       final boolean alreadyCreatedCollection = hasValue && objectFactory.isCollection(actualValue.getClass());
 
       if (!isInnerCreation) {
+        final PendingConstructorCreation innerCreation = (PendingConstructorCreation) actualValue;
+        final Collection<Object> value = pendingCreation.initializeCollectionForResultMapping(objectFactory,
+            nestedResultMap, constructorMapping, index);
+        // we will fill this collection when building the final object
+        constructorArgs.set(index, value);
+        // link the creation for building later
+        pendingCreation.linkCreation(constructorMapping, innerCreation);
+      } else {
         final Collection<Object> value = pendingCreation.initializeCollectionForResultMapping(objectFactory,
             nestedResultMap, constructorMapping, index);
         if (!alreadyCreatedCollection) {
@@ -1259,14 +1267,6 @@ public class DefaultResultSetHandler implements ResultSetHandler {
         if (hasValue) {
           pendingCreation.linkCollectionValue(constructorMapping, actualValue);
         }
-      } else {
-        final PendingConstructorCreation innerCreation = (PendingConstructorCreation) actualValue;
-        final Collection<Object> value = pendingCreation.initializeCollectionForResultMapping(objectFactory,
-            nestedResultMap, constructorMapping, index);
-        // we will fill this collection when building the final object
-        constructorArgs.set(index, value);
-        // link the creation for building later
-        pendingCreation.linkCreation(constructorMapping, innerCreation);
       }
     }
   }
