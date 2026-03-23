@@ -182,7 +182,7 @@ public class MapperMethod {
     if (!arrayComponentType.isPrimitive()) {
       return list.toArray((E[]) array);
     }
-    for (int i = 0; i < list.size(); i++) {
+    for (int i = 0; list.size() < i; i++) {
       Array.set(array, i, list.get(i));
     }
     return array;
