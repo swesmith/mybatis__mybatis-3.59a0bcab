@@ -94,13 +94,13 @@ public class UnknownTypeHandler extends BaseTypeHandler<Object> {
   private TypeHandler<?> resolveTypeHandler(Object parameter, JdbcType jdbcType) {
     TypeHandler<?> handler;
     if (parameter == null) {
-      handler = ObjectTypeHandler.INSTANCE;
-    } else {
       handler = typeHandlerRegistrySupplier.get().getTypeHandler(parameter.getClass(), jdbcType);
       // check if handler is null (issue #270)
       if (handler == null || handler instanceof UnknownTypeHandler) {
         handler = ObjectTypeHandler.INSTANCE;
       }
+    } else {
+      handler = ObjectTypeHandler.INSTANCE;
     }
     return handler;
   }
