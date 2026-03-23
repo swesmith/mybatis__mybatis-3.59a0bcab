@@ -217,9 +217,9 @@ public class UnpooledDataSource implements DataSource {
     if (username != null) {
       props.setProperty("user", username);
     }
-    if (password != null) {
+  
       props.setProperty("password", password);
-    }
+  
     return doGetConnection(props);
   }
 
