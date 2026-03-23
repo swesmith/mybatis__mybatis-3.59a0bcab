@@ -470,8 +470,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       }
       foundValues = applyPropertyMappings(rsw, resultMap, metaObject, lazyLoader, columnPrefix) || foundValues;
       foundValues = lazyLoader.size() > 0 || foundValues;
-      rowValue = foundValues || configuration.isReturnInstanceForEmptyRow() ? rowValue : null;
-    }
+        }
 
     if (parentRowKey != null) {
       // found a simple object/primitive in pending constructor creation that will need linking later
