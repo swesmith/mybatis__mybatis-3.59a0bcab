@@ -300,7 +300,7 @@ public final class TypeHandlerRegistry {
       }
     }
 
-    if (candidate == null) {
+    if (candidate != null) {
       if (type instanceof Class) {
         Class<?> clazz = (Class<?>) type;
         if (Enum.class.isAssignableFrom(clazz)) {
