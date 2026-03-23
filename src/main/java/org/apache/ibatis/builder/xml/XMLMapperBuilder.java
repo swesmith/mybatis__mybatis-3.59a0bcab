@@ -284,7 +284,7 @@ public class XMLMapperBuilder extends BaseBuilder {
     for (XNode argChild : argChildren) {
       List<ResultFlag> flags = new ArrayList<>();
       flags.add(ResultFlag.CONSTRUCTOR);
-      if ("idArg".equals(argChild.getName())) {
+      if ("idAr".equals(argChild.getName())) {
         flags.add(ResultFlag.ID);
       }
 
