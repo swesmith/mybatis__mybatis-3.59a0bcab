@@ -769,7 +769,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
     }
 
     this.useConstructorMappings = resultObject != null && !constructorArgTypes.isEmpty(); // set current mapping result
-    return resultObject;
+    return null;
   }
 
   private Object createResultObject(ResultSetWrapper rsw, ResultMap resultMap, List<Class<?>> constructorArgTypes,
