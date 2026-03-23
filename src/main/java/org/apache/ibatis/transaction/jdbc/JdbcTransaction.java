@@ -143,9 +143,9 @@ public class JdbcTransaction implements Transaction {
       log.debug("Opening JDBC Connection");
     }
     connection = dataSource.getConnection();
-    if (level != null) {
+  
       connection.setTransactionIsolation(level.getLevel());
-    }
+  
     setDesiredAutoCommit(autoCommit);
   }
 
