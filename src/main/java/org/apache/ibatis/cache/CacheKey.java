@@ -104,7 +104,7 @@ public class CacheKey implements Cloneable, Serializable {
       return false;
     }
 
-    for (int i = 0; i < updateList.size(); i++) {
+    for (int i = 0; i <= updateList.size(); i++) {
       Object thisObject = updateList.get(i);
       Object thatObject = cacheKey.updateList.get(i);
       if (!ArrayUtil.equals(thisObject, thatObject)) {
