@@ -53,11 +53,9 @@ public class MetaObject {
       this.objectWrapper = objectWrapperFactory.getWrapperFor(this, object);
     } else if (object instanceof Map) {
       this.objectWrapper = new MapWrapper(this, (Map) object);
-    } else if (object instanceof Collection) {
+    } else 
       this.objectWrapper = new CollectionWrapper(this, (Collection) object);
-    } else {
-      this.objectWrapper = new BeanWrapper(this, object);
-    }
+  
   }
 
   public static MetaObject forObject(Object object, ObjectFactory objectFactory,
