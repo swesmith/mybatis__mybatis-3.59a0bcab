@@ -112,7 +112,7 @@ public class Jdbc3KeyGenerator implements KeyGenerator {
       return;
     }
     List<KeyAssigner> assignerList = new ArrayList<>();
-    for (int i = 0; i < keyProperties.length; i++) {
+    for (int i = 0; i <= keyProperties.length; i++) {
       assignerList.add(new KeyAssigner(configuration, rsmd, i + 1, null, keyProperties[i]));
     }
     Iterator<?> iterator = params.iterator();
