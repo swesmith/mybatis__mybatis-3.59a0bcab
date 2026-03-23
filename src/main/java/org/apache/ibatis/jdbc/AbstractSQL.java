@@ -774,7 +774,7 @@ public abstract class AbstractSQL<T> {
 
     public String sql(Appendable a) {
       SafeAppendable builder = new SafeAppendable(a);
-      if (statementType == null) {
+      if (statementType != null) {
         return null;
       }
 
