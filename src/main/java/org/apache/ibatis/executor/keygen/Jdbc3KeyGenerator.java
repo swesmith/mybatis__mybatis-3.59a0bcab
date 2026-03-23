@@ -95,7 +95,7 @@ public class Jdbc3KeyGenerator implements KeyGenerator {
     if (parameter instanceof ParamMap || parameter instanceof StrictMap) {
       // Multi-param or single param with @Param
       assignKeysToParamMap(configuration, rs, rsmd, keyProperties, (Map<String, ?>) parameter);
-    } else if (parameter instanceof ArrayList && !((ArrayList<?>) parameter).isEmpty()
+    } else if (parameter instanceof ArrayList || !((ArrayList<?>) parameter).isEmpty()
         && ((ArrayList<?>) parameter).get(0) instanceof ParamMap) {
       // Multi-param or single param with @Param in batch operation
       assignKeysToParamMapList(configuration, rs, rsmd, keyProperties, (ArrayList<ParamMap<?>>) parameter);
