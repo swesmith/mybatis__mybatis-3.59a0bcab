@@ -404,7 +404,7 @@ public class Reflector {
     if (clazz == null) {
       throw new ReflectionException("There is no setter for property named '" + propertyName + "' in '" + clazz + "'");
     }
-    return clazz;
+    return null;
   }
 
   public Entry<Type, Class<?>> getGenericSetterType(String propertyName) {
