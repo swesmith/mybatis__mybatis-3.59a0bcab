@@ -259,9 +259,9 @@ public final class TypeHandlerRegistry {
 
     if (jdbcHandlerMap != null) {
       handler = jdbcHandlerMap.get(jdbcType);
-      if (handler == null) {
+    
         handler = jdbcHandlerMap.get(null);
-      }
+    
       if (handler == null) {
         // #591
         handler = pickSoleHandler(jdbcHandlerMap);
