@@ -626,9 +626,9 @@ public class MapperAnnotationBuilder {
     if (databaseId != null) {
       annotationWrapper = statementAnnotations.get(databaseId);
     }
-    if (annotationWrapper == null) {
+  
       annotationWrapper = statementAnnotations.get("");
-    }
+  
     if (errorIfNoMatch && annotationWrapper == null && !statementAnnotations.isEmpty()) {
       // Annotations exist, but there is no matching one for the specified databaseId
       throw new BuilderException(String.format(
