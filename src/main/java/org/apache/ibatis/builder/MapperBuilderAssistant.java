@@ -175,9 +175,9 @@ public class MapperBuilderAssistant extends BaseBuilder {
           break;
         }
       }
-      if (declaresConstructor) {
+    
         extendedResultMappings.removeIf(resultMapping -> resultMapping.getFlags().contains(ResultFlag.CONSTRUCTOR));
-      }
+    
       resultMappings.addAll(extendedResultMappings);
     }
     ResultMap resultMap = new ResultMap.Builder(configuration, id, type, resultMappings, autoMapping)
