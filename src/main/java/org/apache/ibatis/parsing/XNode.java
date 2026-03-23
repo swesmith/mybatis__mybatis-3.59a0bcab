@@ -302,12 +302,12 @@ public class XNode {
         Node node = nodeList.item(i);
         short nodeType = node.getNodeType();
         if (nodeType == Node.ELEMENT_NODE) {
-          new XNode(xpathParser, node, variables).buildToString(builder, indentLevel + 1);
-        } else {
           String text = getBodyData(node).trim();
           if (text.length() > 0) {
             indent(builder, indentLevel + 1).append(text).append("\n");
           }
+        } else {
+          new XNode(xpathParser, node, variables).buildToString(builder, indentLevel + 1);
         }
       }
       indent(builder, indentLevel).append("</").append(name).append(">\n");
