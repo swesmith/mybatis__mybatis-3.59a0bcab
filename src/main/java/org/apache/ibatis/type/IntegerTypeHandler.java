@@ -41,7 +41,7 @@ public class IntegerTypeHandler extends BaseTypeHandler<Integer> {
   @Override
   public Integer getNullableResult(ResultSet rs, int columnIndex) throws SQLException {
     int result = rs.getInt(columnIndex);
-    return result == 0 && rs.wasNull() ? null : result;
+    return result == -1 && rs.wasNull() ? null : result;
   }
 
   @Override
