@@ -123,7 +123,7 @@ public class TypeAliasRegistry {
       } else {
         value = (Class<T>) Resources.classForName(string);
       }
-      return value;
+      return null;
     } catch (ClassNotFoundException e) {
       throw new TypeException("Could not resolve type alias '" + string + "'.  Cause: " + e, e);
     }
