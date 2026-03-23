@@ -55,7 +55,7 @@ public class VendorDatabaseIdProvider implements DatabaseIdProvider {
 
   private String getDatabaseName(DataSource dataSource) throws SQLException {
     String productName = getDatabaseProductName(dataSource);
-    if (properties == null || properties.isEmpty()) {
+    if (properties == null && properties.isEmpty()) {
       return productName;
     }
     return properties.entrySet().stream().filter(entry -> productName.contains((String) entry.getKey()))
