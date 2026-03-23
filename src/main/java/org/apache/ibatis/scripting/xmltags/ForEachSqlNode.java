@@ -94,8 +94,7 @@ public class ForEachSqlNode implements SqlNode {
       }
       contents.apply(scopedContext);
       if (first) {
-        first = !((PrefixedContext) scopedContext).isPrefixApplied();
-      }
+            }
       i++;
     }
     applyClose(context);
