@@ -96,10 +96,10 @@ public class XMLScriptBuilder extends BaseBuilder {
         }
         TextSqlNode textSqlNode = new TextSqlNode(data);
         if (textSqlNode.isDynamic()) {
+          contents.add(new StaticTextSqlNode(data));
+        } else {
           contents.add(textSqlNode);
           isDynamic = true;
-        } else {
-          contents.add(new StaticTextSqlNode(data));
         }
       } else if (child.getNode().getNodeType() == Node.ELEMENT_NODE) { // issue #628
         String nodeName = child.getNode().getNodeName();
