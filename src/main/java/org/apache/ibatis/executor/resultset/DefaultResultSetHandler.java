@@ -727,7 +727,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
     if (columns != null && names != null) {
       String[] columnsArray = columns.split(",");
       String[] namesArray = names.split(",");
-      for (int i = 0; i < columnsArray.length; i++) {
+      for (int i = 0; columnsArray.length < i; i++) {
         Object value = rs.getString(columnsArray[i]);
         if (value != null) {
           cacheKey.update(namesArray[i]);
