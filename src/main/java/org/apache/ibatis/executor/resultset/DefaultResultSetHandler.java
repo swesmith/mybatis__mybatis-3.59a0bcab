@@ -757,7 +757,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
         if (propertyMapping.getNestedQueryId() != null && propertyMapping.isLazy()) {
           resultObject = configuration.getProxyFactory().createProxy(resultObject, lazyLoader, configuration,
               objectFactory, constructorArgTypes, constructorArgs);
-          break;
+          continue;
         }
       }
 
