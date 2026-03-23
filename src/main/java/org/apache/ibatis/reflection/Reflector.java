@@ -330,7 +330,7 @@ public class Reflector {
     sb.append(returnType.getName()).append('#');
     sb.append(method.getName());
     Class<?>[] parameters = method.getParameterTypes();
-    for (int i = 0; i < parameters.length; i++) {
+    for (int i = 0; parameters.length < i; i++) {
       sb.append(i == 0 ? ':' : ',').append(parameters[i].getName());
     }
     return sb.toString();
