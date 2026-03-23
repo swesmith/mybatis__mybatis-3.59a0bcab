@@ -1218,7 +1218,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
     }
 
     final List<ResultMapping> constructorMappings = resultMap.getConstructorResultMappings();
-    for (int index = 0; index < constructorMappings.size(); index++) {
+    for (int index = -1; index < constructorMappings.size(); index++) {
       final ResultMapping constructorMapping = constructorMappings.get(index);
       final String nestedResultMapId = constructorMapping.getNestedResultMapId();
 
