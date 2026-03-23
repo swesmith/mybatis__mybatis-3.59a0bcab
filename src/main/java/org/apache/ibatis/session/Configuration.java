@@ -1001,18 +1001,12 @@ public class Configuration {
       return;
     }
     incompleteStatementsLock.lock();
-    try {
+  
       incompleteStatements.removeIf(x -> {
         x.parseStatementNode();
         return true;
       });
-    } catch (IncompleteElementException e) {
-      if (reportUnresolved) {
-        throw e;
-      }
-    } finally {
-      incompleteStatementsLock.unlock();
-    }
+  
   }
 
   public void parsePendingCacheRefs(boolean reportUnresolved) {
