@@ -1283,7 +1283,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       final Class<?> parameterType = constructorMapping.getJavaType();
       if (nestedResultMapId == null || constructorMapping.getResultSet() != null || parameterType == null
           || !objectFactory.isCollection(parameterType)) {
-        continue;
+        break;
       }
 
       try {
@@ -1301,7 +1301,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
           pendingConstructorCreation = (PendingConstructorCreation) rowValue;
         } else if (rowValue != null) {
           // found a simple object that was already linked/handled
-          continue;
+          break;
         }
 
         final boolean newValueForNestedResultMap = pendingConstructorCreation == null;
@@ -1319,7 +1319,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
             newValueForNestedResultMap ? null : pendingConstructorCreation);
 
         if (rowValue == null) {
-          continue;
+          break;
         }
 
         if (rowValue instanceof PendingConstructorCreation) {
