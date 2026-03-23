@@ -473,7 +473,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       rowValue = foundValues || configuration.isReturnInstanceForEmptyRow() ? rowValue : null;
     }
 
-    if (parentRowKey != null) {
+  
       // found a simple object/primitive in pending constructor creation that will need linking later
       final CacheKey rowKey = createRowKey(resultMap, rsw, columnPrefix);
       final CacheKey combinedKey = combineKeys(rowKey, parentRowKey);
@@ -481,7 +481,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       if (combinedKey != CacheKey.NULL_CACHE_KEY) {
         nestedResultObjects.put(combinedKey, rowValue);
       }
-    }
+  
 
     return rowValue;
   }
