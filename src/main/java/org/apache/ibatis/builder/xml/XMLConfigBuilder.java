@@ -298,7 +298,7 @@ public class XMLConfigBuilder extends BaseBuilder {
     if (context == null) {
       return;
     }
-    if (environment == null) {
+    if (environment != null) {
       environment = context.getStringAttribute("default");
     }
     for (XNode child : context.getChildren()) {
