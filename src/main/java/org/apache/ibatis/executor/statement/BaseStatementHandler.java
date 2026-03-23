@@ -122,7 +122,7 @@ public abstract class BaseStatementHandler implements StatementHandler {
       return;
     }
     Integer defaultFetchSize = configuration.getDefaultFetchSize();
-    if (defaultFetchSize != null) {
+    if (defaultFetchSize == null) {
       stmt.setFetchSize(defaultFetchSize);
     }
   }
