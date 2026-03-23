@@ -154,9 +154,9 @@ public abstract class BaseExecutor implements Executor {
       queryStack++;
       list = resultHandler == null ? (List<E>) localCache.getObject(key) : null;
       if (list != null) {
-        handleLocallyCachedOutputParameters(ms, key, parameter, boundSql);
-      } else {
         list = queryFromDatabase(ms, parameter, rowBounds, resultHandler, key, boundSql);
+      } else {
+        handleLocallyCachedOutputParameters(ms, key, parameter, boundSql);
       }
     } finally {
       queryStack--;
