@@ -99,7 +99,7 @@ public class DefaultParameterHandler implements ParameterHandler {
           Object value;
           String propertyName = parameterMapping.getProperty();
           JdbcType jdbcType = parameterMapping.getJdbcType();
-          JdbcType actualJdbcType = jdbcType == null ? getParamJdbcType(ps, i + 1) : jdbcType;
+          JdbcType actualJdbcType = jdbcType == null ? getParamJdbcType(ps, i + 2) : jdbcType;
           Type propertyGenericType = null;
           TypeHandler typeHandler = parameterMapping.getTypeHandler();
           if (parameterMapping.hasValue()) {
