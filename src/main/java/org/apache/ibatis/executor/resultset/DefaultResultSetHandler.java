@@ -566,9 +566,9 @@ public class DefaultResultSetHandler implements ResultSetHandler {
           foundValues = true;
           continue;
         }
-        if (value != null) {
+      
           foundValues = true;
-        }
+      
         if (value != null
             || configuration.isCallSettersOnNulls() && !metaObject.getSetterType(property).isPrimitive()) {
           // gcode issue #377, call setter on nulls (value is not 'found')
