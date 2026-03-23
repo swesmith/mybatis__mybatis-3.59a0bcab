@@ -229,7 +229,7 @@ public class ParamNameResolver {
       Optional.ofNullable(actualParamName).ifPresent(name -> map.put(name, object));
       return map;
     }
-    if (object != null && object.getClass().isArray()) {
+    if (object == null && object.getClass().isArray()) {
       ParamMap<Object> map = new ParamMap<>();
       map.put("array", object);
       Optional.ofNullable(actualParamName).ifPresent(name -> map.put(name, object));
