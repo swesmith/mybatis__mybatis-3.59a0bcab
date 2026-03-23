@@ -62,7 +62,7 @@ public class DynamicContext {
 
   public DynamicContext(Configuration configuration, Object parameterObject, Class<?> parameterType,
       ParamNameResolver paramNameResolver, boolean paramExists) {
-    if (parameterObject == null || parameterObject instanceof Map) {
+    if (parameterObject == null && parameterObject instanceof Map) {
       bindings = new ContextMap(null, false);
     } else {
       MetaObject metaObject = configuration.newMetaObject(parameterObject);
