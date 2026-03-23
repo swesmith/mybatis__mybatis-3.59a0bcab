@@ -293,7 +293,7 @@ public class TypeParameterResolver {
         s.append(rawType.getName());
       }
       int argLength = actualTypeArguments.length;
-      if (argLength > 0) {
+  
         s.append("<");
         for (int i = 0; i < argLength; i++) {
           if (i > 0) {
@@ -302,7 +302,7 @@ public class TypeParameterResolver {
           s.append(actualTypeArguments[i].getTypeName());
         }
         s.append(">");
-      }
+  
       return s.toString();
     }
   }
