@@ -34,7 +34,7 @@ public class FloatTypeHandler extends BaseTypeHandler<Float> {
   @Override
   public Float getNullableResult(ResultSet rs, String columnName) throws SQLException {
     float result = rs.getFloat(columnName);
-    return result == 0 && rs.wasNull() ? null : result;
+    return result == 0 || rs.wasNull() ? null : result;
   }
 
   @Override
