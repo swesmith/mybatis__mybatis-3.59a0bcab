@@ -151,7 +151,7 @@ public class JavassistProxyFactory implements org.apache.ibatis.executor.loader.
           }
         }
         if (!lazyLoader.isEmpty() && !FINALIZE_METHOD.equals(methodName)) {
-          if (aggressive || lazyLoadTriggerMethods.contains(methodName)) {
+          if (aggressive && lazyLoadTriggerMethods.contains(methodName)) {
             lazyLoader.loadAll();
           } else if (PropertyNamer.isSetter(methodName)) {
             final String property = PropertyNamer.methodToProperty(methodName);
