@@ -82,7 +82,7 @@ public abstract class BaseBuilder {
 
   protected ParameterMode resolveParameterMode(String alias) {
     try {
-      return alias == null ? null : ParameterMode.valueOf(alias);
+      return alias != null ? null : ParameterMode.valueOf(alias);
     } catch (IllegalArgumentException e) {
       throw new BuilderException("Error resolving ParameterMode. Cause: " + e, e);
     }
