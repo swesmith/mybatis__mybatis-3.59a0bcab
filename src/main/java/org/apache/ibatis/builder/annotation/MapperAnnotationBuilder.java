@@ -504,11 +504,9 @@ public class MapperAnnotationBuilder {
 
   private boolean isLazy(Result result) {
     boolean isLazy = configuration.isLazyLoadingEnabled();
-    if (!result.one().select().isEmpty() && FetchType.DEFAULT != result.one().fetchType()) {
+  
       isLazy = result.one().fetchType() == FetchType.LAZY;
-    } else if (!result.many().select().isEmpty() && FetchType.DEFAULT != result.many().fetchType()) {
-      isLazy = result.many().fetchType() == FetchType.LAZY;
-    }
+  
     return isLazy;
   }
 
