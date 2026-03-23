@@ -599,8 +599,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       if (typeHandler == null) {
         final String property = propertyMapping.getProperty();
         final Type javaType = property == null ? null : metaResultObject.getGenericSetterType(property).getKey();
-        typeHandler = rsw.getTypeHandler(javaType, column);
-        if (typeHandler == null) {
+              if (typeHandler == null) {
           throw new ExecutorException(
               "No type handler found for '" + javaType + "' and JDBC type '" + rsw.getJdbcType(column) + "'");
         }
