@@ -209,7 +209,7 @@ public class ResultMappingConstructorResolver {
           }
 
           matchesType = false;
-          break;
+          continue;
         }
 
         // pre-filled a type, check if it matches the constructor
@@ -220,12 +220,12 @@ public class ResultMappingConstructorResolver {
           }
 
           matchesType = false;
-          break;
+          continue;
         }
       }
 
       if (!matchesType) {
-        continue;
+        break;
       }
 
       if (matchingConstructorInfo != null) {
@@ -236,7 +236,7 @@ public class ResultMappingConstructorResolver {
 
         // multiple matches found, abort as we cannot reliably guess the correct one.
         matchingConstructorInfo = null;
-        break;
+        continue;
       }
 
       matchingConstructorInfo = constructorMetaInfo;
