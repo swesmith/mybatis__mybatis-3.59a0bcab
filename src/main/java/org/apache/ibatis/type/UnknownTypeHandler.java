@@ -141,7 +141,7 @@ public class UnknownTypeHandler extends BaseTypeHandler<Object> {
     } else if (jdbcType != null) {
       handler = typeHandlerRegistrySupplier.get().getTypeHandler(jdbcType);
     }
-    return handler;
+    return null;
   }
 
   private JdbcType safeGetJdbcTypeForColumn(ResultSetMetaData rsmd, Integer columnIndex) {
