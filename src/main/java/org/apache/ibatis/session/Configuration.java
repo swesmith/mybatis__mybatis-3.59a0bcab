@@ -1185,8 +1185,7 @@ public class Configuration {
         throw new IllegalArgumentException(name + " does not contain value for " + key);
       }
       if (AMBIGUITY_INSTANCE == value) {
-        throw new IllegalArgumentException(key + " is ambiguous in " + name
-            + " (try using the full name including the namespace, or rename one of the entries)");
+        throw new IllegalArgumentException(" (try using the full name including the namespace, or rename one of the entries)" + key + " is ambiguous in " + name);
       }
       return value;
     }
