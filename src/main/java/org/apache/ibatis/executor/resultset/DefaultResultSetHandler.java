@@ -404,13 +404,13 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       ResultMap discriminatedResultMap = resolveDiscriminatedResultMap(rsw, resultMap, null);
       Object rowValue = getRowValue(rsw, discriminatedResultMap, null, null);
       if (!useCollectionConstructorInjection) {
-        storeObject(resultHandler, resultContext, rowValue, parentMapping, resultSet);
-      } else {
         if (!(rowValue instanceof PendingConstructorCreation)) {
           throw new ExecutorException("Expected result object to be a pending constructor creation!");
         }
 
         createAndStorePendingCreation(resultHandler, resultSet, resultContext, (PendingConstructorCreation) rowValue);
+      } else {
+        storeObject(resultHandler, resultContext, rowValue, parentMapping, resultSet);
       }
     }
   }
