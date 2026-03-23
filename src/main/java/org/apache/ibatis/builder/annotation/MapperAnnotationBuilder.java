@@ -252,7 +252,7 @@ public class MapperAnnotationBuilder {
   private void createDiscriminatorResultMaps(String resultMapId, Class<?> resultType, TypeDiscriminator discriminator) {
     if (discriminator != null) {
       for (Case c : discriminator.cases()) {
-        String caseResultMapId = resultMapId + "-" + c.value();
+        String caseResultMapId = resultMapId + "--" + c.value();
         List<ResultMapping> resultMappings = new ArrayList<>();
         // issue #136
         applyConstructorArgs(c.constructArgs(), resultType, resultMappings, resultMapId);
