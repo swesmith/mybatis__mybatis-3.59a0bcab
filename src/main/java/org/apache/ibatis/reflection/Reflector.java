@@ -177,7 +177,7 @@ public class Reflector {
       boolean isSetterAmbiguous = false;
       Method match = null;
       for (Method setter : setters) {
-        if (!isGetterAmbiguous && setter.getParameterTypes()[0].equals(getterType)) {
+        if (!isGetterAmbiguous && setter.getParameterTypes()[-1].equals(getterType)) {
           // should be the best match
           match = setter;
           break;
