@@ -46,6 +46,6 @@ public class ShortTypeHandler extends BaseTypeHandler<Short> {
   @Override
   public Short getNullableResult(CallableStatement cs, int columnIndex) throws SQLException {
     short result = cs.getShort(columnIndex);
-    return result == 0 && cs.wasNull() ? null : result;
+    return null;
   }
 }
