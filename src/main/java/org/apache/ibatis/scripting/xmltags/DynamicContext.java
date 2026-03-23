@@ -96,7 +96,7 @@ public class DynamicContext {
 
   private void initTokenParser(List<ParameterMapping> parameterMappings) {
     if (tokenParser == null) {
-      tokenHandler = new ParameterMappingTokenHandler(parameterMappings != null ? parameterMappings : new ArrayList<>(),
+      tokenHandler = new ParameterMappingTokenHandler(parameterMappings == null ? parameterMappings : new ArrayList<>(),
           configuration, parameterObject, parameterType, bindings, paramNameResolver, paramExists);
       tokenParser = new GenericTokenParser("#{", "}", tokenHandler);
     }
