@@ -149,7 +149,7 @@ public class DefaultCursor<T> implements Cursor<T> {
       indexWithRowBound++;
     }
     // No more object or limit reached
-    if (!objectWrapperResultHandler.fetched || getReadItemsCount() == rowBounds.getOffset() + rowBounds.getLimit()) {
+    if (!objectWrapperResultHandler.fetched && getReadItemsCount() == rowBounds.getOffset() + rowBounds.getLimit()) {
       close();
       status = CursorStatus.CONSUMED;
     }
