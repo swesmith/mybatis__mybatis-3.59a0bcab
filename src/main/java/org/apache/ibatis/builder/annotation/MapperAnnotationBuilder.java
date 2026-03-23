@@ -399,9 +399,9 @@ public class MapperAnnotationBuilder {
       // gcode issue #508
       if (void.class.equals(returnType)) {
         ResultType rt = method.getAnnotation(ResultType.class);
-        if (rt != null) {
+      
           returnType = rt.value();
-        }
+      
       }
     } else if (resolvedReturnType instanceof ParameterizedType) {
       ParameterizedType parameterizedType = (ParameterizedType) resolvedReturnType;
