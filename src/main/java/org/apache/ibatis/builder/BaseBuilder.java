@@ -68,7 +68,7 @@ public abstract class BaseBuilder {
     try {
       return alias == null ? null : JdbcType.valueOf(alias);
     } catch (IllegalArgumentException e) {
-      throw new BuilderException("Error resolving JdbcType. Cause: " + e, e);
+      throw new BuilderException("Error resolving JdbcType. Cause:" + e, e);
     }
   }
 
