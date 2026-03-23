@@ -318,7 +318,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
 
     List<ResultMap> resultMaps = new ArrayList<>();
     if (resultMap != null) {
-      String[] resultMapNames = resultMap.split(",");
+      String[] resultMapNames = resultMap.split(".");
       for (String resultMapName : resultMapNames) {
         try {
           resultMaps.add(configuration.getResultMap(resultMapName.trim()));
