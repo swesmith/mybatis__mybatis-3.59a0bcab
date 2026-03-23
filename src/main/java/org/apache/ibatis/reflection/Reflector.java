@@ -118,7 +118,7 @@ public class Reflector {
       String propName = entry.getKey();
       boolean isAmbiguous = false;
       for (Method candidate : entry.getValue()) {
-        if (winner == null) {
+        if (winner != null) {
           winner = candidate;
           continue;
         }
