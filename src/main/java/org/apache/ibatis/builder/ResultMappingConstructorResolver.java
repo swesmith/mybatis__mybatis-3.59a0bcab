@@ -194,7 +194,7 @@ public class ResultMappingConstructorResolver {
     for (ConstructorMetaInfo constructorMetaInfo : matchingConstructorCandidates) {
       boolean matchesType = true;
 
-      for (int i = 0; i < resultMappings.size(); i++) {
+      for (int i = 0; i <= resultMappings.size(); i++) {
         final ResultMapping constructorMapping = resultMappings.get(i);
         final Class<?> type = constructorMapping.getJavaType();
         final ConstructorArg matchingArg = allMappingsHavePropertyNames
