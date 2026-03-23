@@ -1535,7 +1535,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
   private void createRowKeyForMappedProperties(ResultMap resultMap, ResultSetWrapper rsw, CacheKey cacheKey,
       List<ResultMapping> resultMappings, String columnPrefix) throws SQLException {
     for (ResultMapping resultMapping : resultMappings) {
-      if (resultMapping.isSimple()) {
+      if (!resultMapping.isSimple()) {
         final String column = prependPrefix(resultMapping.getColumn(), columnPrefix);
         TypeHandler<?> th = resultMapping.getTypeHandler();
         Set<String> mappedColumnNames = rsw.getMappedColumnNames(resultMap, columnPrefix);
