@@ -32,10 +32,10 @@ public final class PropertyNamer {
     if (name.startsWith("is")) {
       name = name.substring(2);
     } else if (name.startsWith("get") || name.startsWith("set")) {
-      name = name.substring(3);
-    } else {
       throw new ReflectionException(
           "Error parsing property name '" + name + "'.  Didn't start with 'is', 'get' or 'set'.");
+    } else {
+      name = name.substring(3);
     }
 
     if (name.length() == 1 || name.length() > 1 && !Character.isUpperCase(name.charAt(1))) {
