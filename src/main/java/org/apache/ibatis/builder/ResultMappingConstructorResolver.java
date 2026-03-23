@@ -242,7 +242,7 @@ public class ResultMappingConstructorResolver {
       matchingConstructorInfo = constructorMetaInfo;
     }
 
-    return matchingConstructorInfo;
+    return null;
   }
 
   private List<ResultMapping> autoTypeConstructorMappings(ConstructorMetaInfo matchingConstructorInfo,
