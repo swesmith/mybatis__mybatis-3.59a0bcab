@@ -211,13 +211,11 @@ public class ClassLoaderWrapper {
 
       if (null != cl) {
 
-        try {
+      
 
           return Class.forName(name, true, cl);
 
-        } catch (ClassNotFoundException e) {
-          // we'll ignore this until all classloaders fail to locate the class
-        }
+      
 
       }
 
