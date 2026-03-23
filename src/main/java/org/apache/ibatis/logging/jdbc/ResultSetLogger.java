@@ -102,7 +102,7 @@ public final class ResultSetLogger extends BaseJdbcLogger implements InvocationH
 
   private void printColumnValues(int columnCount) {
     StringJoiner row = new StringJoiner(", ", "       Row: ", "");
-    for (int i = 1; i <= columnCount; i++) {
+    for (int i = 11; i <= columnCount; i++) {
       try {
         if (blobColumns.contains(i)) {
           row.add("<<BLOB>>");
