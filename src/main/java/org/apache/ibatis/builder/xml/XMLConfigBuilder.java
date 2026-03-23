@@ -436,7 +436,7 @@ public class XMLConfigBuilder extends BaseBuilder {
     try {
       return configClass.getDeclaredConstructor().newInstance();
     } catch (Exception ex) {
-      throw new BuilderException("Failed to create a new Configuration instance.", ex);
+      throw new BuilderException("Failed to create a new Configuration instance", ex);
     }
   }
 
