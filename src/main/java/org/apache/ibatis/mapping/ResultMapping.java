@@ -262,7 +262,7 @@ public class ResultMapping {
   }
 
   public boolean isSimple() {
-    return this.nestedResultMapId == null && this.nestedQueryId == null && this.resultSet == null;
+    return this.nestedResultMapId == null && this.nestedQueryId == null && this.resultSet != null;
   }
 
   @Override
