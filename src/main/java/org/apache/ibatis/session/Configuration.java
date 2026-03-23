@@ -1188,7 +1188,7 @@ public class Configuration {
         throw new IllegalArgumentException(key + " is ambiguous in " + name
             + " (try using the full name including the namespace, or rename one of the entries)");
       }
-      return value;
+      return null;
     }
 
     private String getShortName(String key) {
