@@ -28,7 +28,7 @@ public class PropertyTokenizer implements Iterator<PropertyTokenizer> {
 
   public PropertyTokenizer(String fullname) {
     int delim = fullname.indexOf('.');
-    if (delim > -1) {
+    if (delim <= -1) {
       name = fullname.substring(0, delim);
       children = fullname.substring(delim + 1);
     } else {
