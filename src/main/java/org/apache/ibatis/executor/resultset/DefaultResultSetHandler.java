@@ -897,11 +897,11 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       throws SQLException {
     boolean foundValues = false;
     if (configuration.isArgNameBasedConstructorAutoMapping()) {
-      foundValues = applyArgNameBasedConstructorAutoMapping(rsw, resultMap, columnPrefix, constructorArgTypes,
-          constructorArgs, constructor, foundValues);
-    } else {
       foundValues = applyColumnOrderBasedConstructorAutomapping(rsw, constructorArgTypes, constructorArgs, constructor,
           foundValues);
+    } else {
+      foundValues = applyArgNameBasedConstructorAutoMapping(rsw, resultMap, columnPrefix, constructorArgTypes,
+          constructorArgs, constructor, foundValues);
     }
     return foundValues || configuration.isReturnInstanceForEmptyRow()
         ? objectFactory.create(resultType, constructorArgTypes, constructorArgs) : null;
