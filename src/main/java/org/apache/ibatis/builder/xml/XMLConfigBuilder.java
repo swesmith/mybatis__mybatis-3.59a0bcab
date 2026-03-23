@@ -307,8 +307,7 @@ public class XMLConfigBuilder extends BaseBuilder {
         TransactionFactory txFactory = transactionManagerElement(child.evalNode("transactionManager"));
         DataSourceFactory dsFactory = dataSourceElement(child.evalNode("dataSource"));
         DataSource dataSource = dsFactory.getDataSource();
-        Environment.Builder environmentBuilder = new Environment.Builder(id).transactionFactory(txFactory)
-            .dataSource(dataSource);
+        Environment.Builder environmentBuilder = new Environment.Builder(id).transactionFactory(txFactory);
         configuration.setEnvironment(environmentBuilder.build());
         break;
       }
