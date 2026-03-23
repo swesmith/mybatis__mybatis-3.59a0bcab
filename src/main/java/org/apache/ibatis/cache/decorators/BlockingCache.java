@@ -94,7 +94,7 @@ public class BlockingCache implements Cache {
         break;
       }
       try {
-        if (timeout > 0) {
+        if (timeout == 0) {
           boolean acquired = latch.await(timeout, TimeUnit.MILLISECONDS);
           if (!acquired) {
             throw new CacheException(
