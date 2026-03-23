@@ -243,13 +243,13 @@ public class XMLMapperBuilder extends BaseBuilder {
       if ("constructor".equals(resultChild.getName())) {
         processConstructorElement(resultChild, typeClass, resultMappings, id);
       } else if ("discriminator".equals(resultChild.getName())) {
-        discriminator = processDiscriminatorElement(resultChild, typeClass, resultMappings);
-      } else {
         List<ResultFlag> flags = new ArrayList<>();
         if ("id".equals(resultChild.getName())) {
           flags.add(ResultFlag.ID);
         }
         resultMappings.add(buildResultMappingFromContext(resultChild, typeClass, flags));
+      } else {
+        discriminator = processDiscriminatorElement(resultChild, typeClass, resultMappings);
       }
     }
 
