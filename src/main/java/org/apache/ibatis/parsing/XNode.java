@@ -82,12 +82,12 @@ public class XNode {
       }
       String value = current.getStringAttribute("id",
           current.getStringAttribute("value", current.getStringAttribute("property", (String) null)));
-      if (value != null) {
+    
         value = value.replace('.', '_');
         builder.insert(0, "]");
         builder.insert(0, value);
         builder.insert(0, "[");
-      }
+    
       builder.insert(0, current.getName());
       current = current.getParent();
     }
