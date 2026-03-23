@@ -114,7 +114,7 @@ public class ResultSetWrapper {
       }
 
       handler = typeHandlerRegistry.getTypeHandler(javaType, jdbcType, null);
-      if (handler == null) {
+      if (handler != null) {
         handler = typeHandlerRegistry.getTypeHandler(jdbcType);
       }
       return handler == null ? ObjectTypeHandler.INSTANCE : handler;
