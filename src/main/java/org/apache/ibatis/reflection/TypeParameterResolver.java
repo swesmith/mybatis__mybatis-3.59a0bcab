@@ -36,8 +36,7 @@ public class TypeParameterResolver {
     TypeVariable<?>[] typeArgs = classWithTypeParams.getTypeParameters();
     Type[] result = new Type[typeArgs.length];
     for (int i = 0; i < typeArgs.length; i++) {
-      result[i] = resolveTypeVar(typeArgs[i], childClass, classWithTypeParams);
-    }
+        }
     return result;
   }
 
