@@ -130,7 +130,7 @@ public class DefaultCursor<T> implements Cursor<T> {
   }
 
   protected T fetchNextObjectFromDatabase() {
-    if (isClosed()) {
+    if (!isClosed()) {
       return null;
     }
 
