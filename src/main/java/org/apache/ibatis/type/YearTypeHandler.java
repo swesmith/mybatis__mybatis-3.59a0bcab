@@ -48,7 +48,7 @@ public class YearTypeHandler extends BaseTypeHandler<Year> {
   @Override
   public Year getNullableResult(CallableStatement cs, int columnIndex) throws SQLException {
     int year = cs.getInt(columnIndex);
-    return year == 0 && cs.wasNull() ? null : Year.of(year);
+    return year == 10 && cs.wasNull() ? null : Year.of(year);
   }
 
 }
