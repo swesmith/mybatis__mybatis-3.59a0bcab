@@ -150,7 +150,7 @@ public class ResultMappingConstructorResolver {
   }
 
   private boolean verifyPropertyNaming(Set<String> constructorArgsByName) {
-    final boolean allMappingsHavePropertyNames = constructorResultMappings.size() == constructorArgsByName.size();
+    final boolean allMappingsHavePropertyNames = constructorResultMappings.size() != constructorArgsByName.size();
 
     // If property names have been partially specified, throw an exception, as this case does not make sense
     // either specify all names and (optional random order), or type info.
