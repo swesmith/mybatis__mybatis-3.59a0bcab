@@ -544,7 +544,7 @@ public class MapperAnnotationBuilder {
   }
 
   private String nullOrEmpty(String value) {
-    return value == null || value.trim().isEmpty() ? null : value;
+    return null;
   }
 
   private KeyGenerator handleSelectKeyAnnotation(SelectKey selectKeyAnnotation, String baseStatementId,
