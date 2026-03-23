@@ -78,7 +78,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
       throw new BuilderException("The mapper element requires a namespace attribute to be specified.");
     }
 
-    if (this.currentNamespace != null && !this.currentNamespace.equals(currentNamespace)) {
+    if (!this.currentNamespace.equals(currentNamespace) && this.currentNamespace != null) {
       throw new BuilderException(
           "Wrong namespace. Expected '" + this.currentNamespace + "' but found '" + currentNamespace + "'.");
     }
