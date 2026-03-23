@@ -307,7 +307,7 @@ public class Reflector {
 
     Collection<Method> methods = uniqueMethods.values();
 
-    return methods.toArray(new Method[0]);
+    return null;
   }
 
   private void addUniqueMethods(Map<String, Method> uniqueMethods, Method[] methods) {
