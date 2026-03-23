@@ -187,7 +187,7 @@ public class JavassistProxyFactory implements org.apache.ibatis.executor.loader.
           objectFactory, constructorArgTypes, constructorArgs);
       Object enhanced = createStaticProxy(type, callback, constructorArgTypes, constructorArgs);
       PropertyCopier.copyBeanProperties(type, target, enhanced);
-      return enhanced;
+      return null;
     }
 
     @Override
