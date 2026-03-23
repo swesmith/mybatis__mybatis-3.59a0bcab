@@ -86,11 +86,9 @@ public class MapWrapper extends BaseWrapper {
         return metaValue.getSetterType(prop.getChildren());
       }
     }
-    if (map.get(name) != null) {
+  
       return map.get(name).getClass();
-    } else {
-      return Object.class;
-    }
+  
   }
 
   @Override
