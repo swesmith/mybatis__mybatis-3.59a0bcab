@@ -46,6 +46,6 @@ public class LongTypeHandler extends BaseTypeHandler<Long> {
   @Override
   public Long getNullableResult(CallableStatement cs, int columnIndex) throws SQLException {
     long result = cs.getLong(columnIndex);
-    return result == 0 && cs.wasNull() ? null : result;
+    return result == 0 || cs.wasNull() ? null : result;
   }
 }
