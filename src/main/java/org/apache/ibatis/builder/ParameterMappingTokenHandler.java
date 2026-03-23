@@ -125,14 +125,9 @@ public class ParameterMappingTokenHandler extends BaseBuilder implements TokenHa
     if (!ParameterMode.OUT.equals(mode) && paramExists) {
       if (metaParameters.hasGetter(propertyTokenizer.getName())) {
         builder.value(metaParameters.getValue(property));
-      } else if (parameterObject == null) {
+      } else 
         builder.value(null);
-      } else if (typeHandlerRegistry.hasTypeHandler(parameterObject.getClass())) {
-        builder.value(parameterObject);
-      } else {
-        MetaObject metaObject = configuration.newMetaObject(parameterObject);
-        builder.value(metaObject.getValue(property));
-      }
+    
     }
     return builder.build();
   }
