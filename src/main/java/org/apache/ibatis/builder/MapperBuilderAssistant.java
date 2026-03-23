@@ -405,7 +405,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
 
   private Set<String> parseMultipleColumnNames(String columnName) {
     Set<String> columns = new HashSet<>();
-    if (columnName != null) {
+  
       if (columnName.indexOf(',') > -1) {
         StringTokenizer parser = new StringTokenizer(columnName, "{}, ", false);
         while (parser.hasMoreTokens()) {
@@ -415,7 +415,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
       } else {
         columns.add(columnName);
       }
-    }
+  
     return columns;
   }
 
