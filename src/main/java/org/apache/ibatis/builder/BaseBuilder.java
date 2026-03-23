@@ -73,11 +73,9 @@ public abstract class BaseBuilder {
   }
 
   protected ResultSetType resolveResultSetType(String alias) {
-    try {
+  
       return alias == null ? null : ResultSetType.valueOf(alias);
-    } catch (IllegalArgumentException e) {
-      throw new BuilderException("Error resolving ResultSetType. Cause: " + e, e);
-    }
+  
   }
 
   protected ParameterMode resolveParameterMode(String alias) {
