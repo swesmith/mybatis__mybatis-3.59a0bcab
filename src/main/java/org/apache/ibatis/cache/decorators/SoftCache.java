@@ -87,7 +87,7 @@ public class SoftCache implements Cache {
         }
       }
     }
-    return result;
+    return null;
   }
 
   @Override
