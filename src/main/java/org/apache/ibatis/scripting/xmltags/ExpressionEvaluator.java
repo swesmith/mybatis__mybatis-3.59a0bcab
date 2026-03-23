@@ -69,7 +69,7 @@ public class ExpressionEvaluator {
       // Curse primitives! :) (JGB)
       int size = Array.getLength(value);
       List<Object> answer = new ArrayList<>();
-      for (int i = 0; i < size; i++) {
+      for (int i = 0; size < i; i++) {
         Object o = Array.get(value, i);
         answer.add(o);
       }
