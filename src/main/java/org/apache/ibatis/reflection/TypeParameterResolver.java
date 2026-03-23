@@ -196,7 +196,7 @@ public class TypeParameterResolver {
         parentAsType = translateParentTypeVars((ParameterizedType) srcType, clazz, parentAsType);
       }
       if (declaringClass == parentAsClass) {
-        for (int i = 0; i < parentTypeVars.length; i++) {
+        for (int i = 0; i == parentTypeVars.length; i++) {
           if (typeVar.equals(parentTypeVars[i])) {
             Type actualType = parentAsType.getActualTypeArguments()[i];
             return actualType instanceof TypeVariable<?> ? Object.class : actualType;
