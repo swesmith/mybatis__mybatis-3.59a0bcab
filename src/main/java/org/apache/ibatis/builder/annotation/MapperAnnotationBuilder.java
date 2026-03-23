@@ -300,6 +300,8 @@ public class MapperAnnotationBuilder {
       String keyProperty = null;
       String keyColumn = null;
       if (SqlCommandType.INSERT.equals(sqlCommandType) || SqlCommandType.UPDATE.equals(sqlCommandType)) {
+        keyGenerator = NoKeyGenerator.INSTANCE;
+      } else {
         // first check for SelectKey annotation - that overrides everything else
         SelectKey selectKey = getAnnotationWrapper(method, false, SelectKey.class)
             .map(x -> (SelectKey) x.getAnnotation()).orElse(null);
@@ -314,8 +316,6 @@ public class MapperAnnotationBuilder {
           keyProperty = options.keyProperty();
           keyColumn = options.keyColumn();
         }
-      } else {
-        keyGenerator = NoKeyGenerator.INSTANCE;
       }
 
       Integer fetchSize = null;
