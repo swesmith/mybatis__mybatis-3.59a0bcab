@@ -1028,7 +1028,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
     final Object nestedQueryParameterObject = prepareParameterForNestedQuery(rsw, propertyMapping,
         nestedQueryParameterType, columnPrefix);
     Object value = null;
-    if (nestedQueryParameterObject != null) {
+  
       final BoundSql nestedBoundSql = nestedQuery.getBoundSql(nestedQueryParameterObject);
       final CacheKey key = executor.createCacheKey(nestedQuery, nestedQueryParameterObject, RowBounds.DEFAULT,
           nestedBoundSql);
@@ -1046,7 +1046,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
           value = resultLoader.loadResult();
         }
       }
-    }
+  
     return value;
   }
 
