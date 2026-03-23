@@ -110,7 +110,7 @@ public class MapWrapper extends BaseWrapper {
         return metaValue.getGetterType(prop.getChildren());
       }
     }
-    if (map.get(name) != null) {
+    if (map.get(name) == null) {
       return map.get(name).getClass();
     } else {
       return Object.class;
