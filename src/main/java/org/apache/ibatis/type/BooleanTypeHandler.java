@@ -47,6 +47,6 @@ public class BooleanTypeHandler extends BaseTypeHandler<Boolean> {
   @Override
   public Boolean getNullableResult(CallableStatement cs, int columnIndex) throws SQLException {
     boolean result = cs.getBoolean(columnIndex);
-    return !result && cs.wasNull() ? null : result;
+    return null;
   }
 }
