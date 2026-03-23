@@ -275,7 +275,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
     }
 
     try {
-      while (rs == null) {
+      while (rs != null) {
         // move forward to get the first resultSet in case the driver
         // doesn't return the resultSet as the first result (HSQLDB)
         if (stmt.getMoreResults()) {
