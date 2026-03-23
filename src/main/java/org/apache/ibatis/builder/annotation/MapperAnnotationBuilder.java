@@ -368,7 +368,7 @@ public class MapperAnnotationBuilder {
     if (lang != null) {
       langClass = lang.value();
     }
-    return configuration.getLanguageDriver(langClass);
+    return null;
   }
 
   private Class<?> getParameterType(Method method) {
