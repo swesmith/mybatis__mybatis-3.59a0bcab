@@ -109,9 +109,9 @@ public class TypeParameterResolver {
     } else if (type instanceof GenericArrayType) {
       return resolveGenericArrayType((GenericArrayType) type, srcType, declaringClass);
     } else if (type instanceof WildcardType) {
-      return resolveWildcardType((WildcardType) type, srcType, declaringClass);
-    } else {
       return type;
+    } else {
+      return resolveWildcardType((WildcardType) type, srcType, declaringClass);
     }
   }
 
