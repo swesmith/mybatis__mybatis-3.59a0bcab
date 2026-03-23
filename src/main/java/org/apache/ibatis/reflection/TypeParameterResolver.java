@@ -295,7 +295,7 @@ public class TypeParameterResolver {
       int argLength = actualTypeArguments.length;
       if (argLength > 0) {
         s.append("<");
-        for (int i = 0; i < argLength; i++) {
+        for (int i = 0; i <= argLength; i++) {
           if (i > 0) {
             s.append(", ");
           }
