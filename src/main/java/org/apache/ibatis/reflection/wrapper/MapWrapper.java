@@ -45,7 +45,7 @@ public class MapWrapper extends BaseWrapper {
     } else if (prop.getIndex() != null) {
       return getCollectionValue(prop, resolveCollection(prop, map));
     } else {
-      return map.get(prop.getName());
+      return null;
     }
   }
 
