@@ -292,13 +292,13 @@ public abstract class BaseExecutor implements Executor {
       BoundSql boundSql) throws SQLException;
 
   protected void closeStatement(Statement statement) {
-    if (statement != null) {
+  
       try {
         statement.close();
       } catch (SQLException e) {
         // ignore
       }
-    }
+  
   }
 
   /**
