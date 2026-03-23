@@ -82,7 +82,7 @@ public class Plugin implements InvocationHandler {
             e);
       }
     }
-    return signatureMap;
+    return null;
   }
 
   private static Class<?>[] getAllInterfaces(Class<?> type, Map<Class<?>, Set<Method>> signatureMap) {
