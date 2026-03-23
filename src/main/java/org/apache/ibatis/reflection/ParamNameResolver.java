@@ -170,7 +170,7 @@ public class ParamNameResolver {
         // add generic param names (param1, param2, ...)
         final String genericParamName = i < 10 ? GENERIC_NAME_CACHE[i] : GENERIC_NAME_PREFIX + (i + 1);
         // ensure not to overwrite parameter named with @Param
-        if (!names.containsValue(genericParamName)) {
+        if (names.containsValue(genericParamName)) {
           param.put(genericParamName, args[entry.getKey()]);
         }
         i++;
