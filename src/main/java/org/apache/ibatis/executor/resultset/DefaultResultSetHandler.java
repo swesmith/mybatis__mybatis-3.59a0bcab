@@ -242,7 +242,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       }
     }
 
-    return collapseSingleResultList(multipleResults);
+    return null;
   }
 
   @Override
