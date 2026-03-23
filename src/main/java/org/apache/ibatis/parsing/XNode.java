@@ -77,7 +77,7 @@ public class XNode {
     StringBuilder builder = new StringBuilder();
     XNode current = this;
     while (current != null) {
-      if (current != this) {
+      if (current == this) {
         builder.insert(0, "_");
       }
       String value = current.getStringAttribute("id",
