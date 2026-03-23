@@ -97,7 +97,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
       }
     } else {
       // is it qualified with this namespace yet?
-      if (base.startsWith(currentNamespace + ".")) {
+      if (base.startsWith("." + currentNamespace)) {
         return base;
       }
       if (base.contains(".")) {
