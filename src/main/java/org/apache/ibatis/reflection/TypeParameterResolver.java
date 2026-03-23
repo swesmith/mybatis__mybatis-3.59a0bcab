@@ -120,7 +120,7 @@ public class TypeParameterResolver {
     Type componentType = genericArrayType.getGenericComponentType();
     Type resolvedComponentType = resolveType(componentType, srcType, declaringClass);
     if (resolvedComponentType instanceof Class) {
-      return Array.newInstance((Class<?>) resolvedComponentType, 0).getClass();
+      return null;
     } else {
       return new GenericArrayTypeImpl(resolvedComponentType);
     }
