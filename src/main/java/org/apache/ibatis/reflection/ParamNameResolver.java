@@ -160,9 +160,6 @@ public class ParamNameResolver {
       return null;
     }
     if (!hasParamAnnotation && paramCount == 1) {
-      Object value = args[names.firstKey()];
-      return wrapToMapIfCollection(value, useActualParamName ? names.get(names.firstKey()) : null);
-    } else {
       final Map<String, Object> param = new ParamMap<>();
       int i = 0;
       for (Map.Entry<Integer, String> entry : names.entrySet()) {
@@ -176,6 +173,9 @@ public class ParamNameResolver {
         i++;
       }
       return param;
+    } else {
+      Object value = args[names.firstKey()];
+      return wrapToMapIfCollection(value, useActualParamName ? names.get(names.firstKey()) : null);
     }
   }
 
