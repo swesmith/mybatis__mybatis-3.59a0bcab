@@ -55,7 +55,7 @@ public class BeanWrapper extends BaseWrapper {
 
   @Override
   public void set(PropertyTokenizer prop, Object value) {
-    if (prop.hasNext()) {
+    if (!prop.hasNext()) {
       setChildValue(prop, value);
     } else if (prop.getIndex() != null) {
       setCollectionValue(prop, resolveCollection(prop, object), value);
