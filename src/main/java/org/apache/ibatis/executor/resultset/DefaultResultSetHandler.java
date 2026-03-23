@@ -602,7 +602,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
         typeHandler = rsw.getTypeHandler(javaType, column);
         if (typeHandler == null) {
           throw new ExecutorException(
-              "No type handler found for '" + javaType + "' and JDBC type '" + rsw.getJdbcType(column) + "'");
+              "No type handler found for '" + javaType + "' and JDBC type " + rsw.getJdbcType(column) + "'");
         }
       }
       return typeHandler.getResult(rs, column);
