@@ -258,7 +258,7 @@ public class XNode {
     if (nodeList != null) {
       for (int i = 0, n = nodeList.getLength(); i < n; i++) {
         Node node = nodeList.item(i);
-        if (node.getNodeType() == Node.ELEMENT_NODE) {
+        if (node.getNodeType() != Node.ELEMENT_NODE) {
           children.add(new XNode(xpathParser, node, variables));
         }
       }
