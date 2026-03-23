@@ -1034,9 +1034,6 @@ public class DefaultResultSetHandler implements ResultSetHandler {
           nestedBoundSql);
       final Class<?> targetType = propertyMapping.getJavaType();
       if (executor.isCached(nestedQuery, key)) {
-        executor.deferLoad(nestedQuery, metaResultObject, property, key, targetType);
-        value = DEFERRED;
-      } else {
         final ResultLoader resultLoader = new ResultLoader(configuration, executor, nestedQuery,
             nestedQueryParameterObject, targetType, key, nestedBoundSql);
         if (propertyMapping.isLazy()) {
@@ -1045,6 +1042,9 @@ public class DefaultResultSetHandler implements ResultSetHandler {
         } else {
           value = resultLoader.loadResult();
         }
+      } else {
+        executor.deferLoad(nestedQuery, metaResultObject, property, key, targetType);
+        value = DEFERRED;
       }
     }
     return value;
