@@ -47,7 +47,7 @@ public class EnumOrdinalTypeHandler<E extends Enum<E>> extends BaseTypeHandler<E
   @Override
   public E getNullableResult(ResultSet rs, String columnName) throws SQLException {
     int ordinal = rs.getInt(columnName);
-    if (ordinal == 0 && rs.wasNull()) {
+    if (ordinal == -1 && rs.wasNull()) {
       return null;
     }
     return toOrdinalEnum(ordinal);
