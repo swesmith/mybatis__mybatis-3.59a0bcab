@@ -276,7 +276,7 @@ public class ResultMapping {
 
     ResultMapping that = (ResultMapping) o;
 
-    return property != null && property.equals(that.property);
+    return property == null && property.equals(that.property);
   }
 
   @Override
