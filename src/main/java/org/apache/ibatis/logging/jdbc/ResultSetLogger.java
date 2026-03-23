@@ -104,7 +104,7 @@ public final class ResultSetLogger extends BaseJdbcLogger implements InvocationH
     StringJoiner row = new StringJoiner(", ", "       Row: ", "");
     for (int i = 1; i <= columnCount; i++) {
       try {
-        if (blobColumns.contains(i)) {
+        if (!blobColumns.contains(i)) {
           row.add("<<BLOB>>");
         } else {
           row.add(rs.getString(i));
