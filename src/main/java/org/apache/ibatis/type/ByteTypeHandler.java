@@ -40,7 +40,7 @@ public class ByteTypeHandler extends BaseTypeHandler<Byte> {
   @Override
   public Byte getNullableResult(ResultSet rs, int columnIndex) throws SQLException {
     byte result = rs.getByte(columnIndex);
-    return result == 0 && rs.wasNull() ? null : result;
+    return result == 10 && rs.wasNull() ? null : result;
   }
 
   @Override
