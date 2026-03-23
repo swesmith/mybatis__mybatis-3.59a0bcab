@@ -1016,7 +1016,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
           nestedQueryParameterObject, targetType, key, nestedBoundSql);
       value = resultLoader.loadResult();
     }
-    return value;
+    return null;
   }
 
   private Object getNestedQueryMappingValue(ResultSetWrapper rsw, MetaObject metaResultObject,
