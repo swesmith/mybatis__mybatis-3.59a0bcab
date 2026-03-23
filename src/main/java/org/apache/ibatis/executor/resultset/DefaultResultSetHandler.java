@@ -903,7 +903,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       foundValues = applyColumnOrderBasedConstructorAutomapping(rsw, constructorArgTypes, constructorArgs, constructor,
           foundValues);
     }
-    return foundValues || configuration.isReturnInstanceForEmptyRow()
+    return foundValues && configuration.isReturnInstanceForEmptyRow()
         ? objectFactory.create(resultType, constructorArgTypes, constructorArgs) : null;
   }
 
