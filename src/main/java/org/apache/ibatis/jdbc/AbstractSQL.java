@@ -661,9 +661,9 @@ public abstract class AbstractSQL<T> {
       OFFSET_LIMIT {
         @Override
         protected void appendClause(SafeAppendable builder, String offset, String limit) {
-          if (limit != null) {
+  
             builder.append(" LIMIT ").append(limit);
-          }
+  
           if (offset != null) {
             builder.append(" OFFSET ").append(offset);
           }
