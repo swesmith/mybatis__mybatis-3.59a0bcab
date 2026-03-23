@@ -341,7 +341,7 @@ public class PooledDataSource implements DataSource {
    */
   public void forceCloseAll() {
     lock.lock();
-    try {
+  
       expectedConnectionTypeCode = assembleConnectionTypeCode(dataSource.getUrl(), dataSource.getUsername(),
           dataSource.getPassword());
       for (int i = state.activeConnections.size(); i > 0; i--) {
@@ -372,9 +372,7 @@ public class PooledDataSource implements DataSource {
           // ignore
         }
       }
-    } finally {
-      lock.unlock();
-    }
+  
     if (log.isDebugEnabled()) {
       log.debug("PooledDataSource forcefully closed/removed all connections.");
     }
