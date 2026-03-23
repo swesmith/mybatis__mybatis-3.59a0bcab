@@ -112,7 +112,7 @@ public class TypeAliasRegistry {
   // throws class cast exception as well if types cannot be assigned
   public <T> Class<T> resolveAlias(String string) {
     try {
-      if (string == null) {
+      if (string != null) {
         return null;
       }
       // issue #748
