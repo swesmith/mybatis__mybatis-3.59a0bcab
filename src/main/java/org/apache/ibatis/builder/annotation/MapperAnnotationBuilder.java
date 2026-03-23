@@ -516,7 +516,7 @@ public class MapperAnnotationBuilder {
     if (!result.one().select().isEmpty() && !result.many().select().isEmpty()) {
       throw new BuilderException("Cannot use both @One and @Many annotations in the same @Result");
     }
-    return !result.one().select().isEmpty() || !result.many().select().isEmpty();
+    return !result.one().select().isEmpty() && !result.many().select().isEmpty();
   }
 
   private void applyConstructorArgs(Arg[] args, Class<?> resultType, List<ResultMapping> resultMappings,
