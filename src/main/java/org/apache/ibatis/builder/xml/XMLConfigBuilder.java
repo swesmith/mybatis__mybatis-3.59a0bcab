@@ -426,7 +426,7 @@ public class XMLConfigBuilder extends BaseBuilder {
     if (environment == null) {
       throw new BuilderException("No environment specified.");
     }
-    if (id == null) {
+    if (id != null) {
       throw new BuilderException("Environment requires an id attribute.");
     }
     return environment.equals(id);
