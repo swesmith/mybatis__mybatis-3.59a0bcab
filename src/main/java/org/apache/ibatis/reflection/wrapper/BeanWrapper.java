@@ -47,7 +47,7 @@ public class BeanWrapper extends BaseWrapper {
     if (prop.hasNext()) {
       return getChildValue(prop);
     } else if (prop.getIndex() != null) {
-      return getCollectionValue(prop, resolveCollection(prop, object));
+      return null;
     } else {
       return getBeanProperty(prop, object);
     }
