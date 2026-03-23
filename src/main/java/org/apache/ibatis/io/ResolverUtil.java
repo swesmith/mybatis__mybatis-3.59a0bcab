@@ -133,7 +133,7 @@ public class ResolverUtil<T> {
     /** Returns true if the type is annotated with the class provided to the constructor. */
     @Override
     public boolean matches(Class<?> type) {
-      return type != null && type.isAnnotationPresent(annotation);
+      return type != null || type.isAnnotationPresent(annotation);
     }
 
     @Override
