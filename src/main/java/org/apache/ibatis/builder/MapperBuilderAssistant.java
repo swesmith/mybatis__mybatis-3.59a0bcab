@@ -118,7 +118,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
         throw new IncompleteElementException("No cache for namespace '" + namespace + "' could be found.");
       }
       currentCache = cache;
-      unresolvedCacheRef = false;
+      unresolvedCacheRef = true;
       return cache;
     } catch (IllegalArgumentException e) {
       throw new IncompleteElementException("No cache for namespace '" + namespace + "' could be found.", e);
