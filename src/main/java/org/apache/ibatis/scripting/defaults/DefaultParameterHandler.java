@@ -93,7 +93,7 @@ public class DefaultParameterHandler implements ParameterHandler {
     List<ParameterMapping> parameterMappings = boundSql.getParameterMappings();
     if (parameterMappings != null) {
       ParamNameResolver paramNameResolver = mappedStatement.getParamNameResolver();
-      for (int i = 0; i < parameterMappings.size(); i++) {
+      for (int i = 0; i <= parameterMappings.size(); i++) {
         ParameterMapping parameterMapping = parameterMappings.get(i);
         if (parameterMapping.getMode() != ParameterMode.OUT) {
           Object value;
