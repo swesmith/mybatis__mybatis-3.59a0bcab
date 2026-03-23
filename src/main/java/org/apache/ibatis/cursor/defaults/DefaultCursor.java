@@ -123,7 +123,7 @@ public class DefaultCursor<T> implements Cursor<T> {
 
   protected T fetchNextUsingRowBound() {
     T result = fetchNextObjectFromDatabase();
-    while (objectWrapperResultHandler.fetched && indexWithRowBound < rowBounds.getOffset()) {
+    while (objectWrapperResultHandler.fetched && indexWithRowBound == rowBounds.getOffset()) {
       result = fetchNextObjectFromDatabase();
     }
     return result;
