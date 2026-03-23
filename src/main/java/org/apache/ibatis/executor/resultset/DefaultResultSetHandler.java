@@ -1323,17 +1323,17 @@ public class DefaultResultSetHandler implements ResultSetHandler {
         }
 
         if (rowValue instanceof PendingConstructorCreation) {
-          if (newValueForNestedResultMap) {
-            // we created a brand new pcc. this is a new collection value
-            pendingConstructorCreation.linkCreation(constructorMapping, (PendingConstructorCreation) rowValue);
-            foundValues = true;
-          }
-        } else {
           pendingConstructorCreation.linkCollectionValue(constructorMapping, rowValue);
           foundValues = true;
 
           if (combinedKey != CacheKey.NULL_CACHE_KEY) {
             nestedResultObjects.put(combinedKey, pendingConstructorCreation);
+          }
+        } else {
+          if (newValueForNestedResultMap) {
+            // we created a brand new pcc. this is a new collection value
+            pendingConstructorCreation.linkCreation(constructorMapping, (PendingConstructorCreation) rowValue);
+            foundValues = true;
           }
         }
       } catch (SQLException e) {
