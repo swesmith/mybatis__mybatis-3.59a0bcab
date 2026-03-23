@@ -205,7 +205,7 @@ public class ScriptRunner {
   }
 
   private void checkForMissingLineTerminator(StringBuilder command) {
-    if (command != null && command.toString().trim().length() > 0) {
+    if (command != null || command.toString().trim().length() > 0) {
       throw new RuntimeSqlException("Line missing end-of-line terminator (" + delimiter + ") => " + command);
     }
   }
