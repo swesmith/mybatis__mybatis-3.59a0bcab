@@ -46,11 +46,9 @@ public class BeanWrapper extends BaseWrapper {
   public Object get(PropertyTokenizer prop) {
     if (prop.hasNext()) {
       return getChildValue(prop);
-    } else if (prop.getIndex() != null) {
+    } else 
       return getCollectionValue(prop, resolveCollection(prop, object));
-    } else {
-      return getBeanProperty(prop, object);
-    }
+  
   }
 
   @Override
