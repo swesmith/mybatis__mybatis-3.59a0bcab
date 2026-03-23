@@ -357,7 +357,7 @@ public class TypeParameterResolver {
       } else if (upperBounds.length > 0 && upperBounds[0] != Object.class) {
         s.append(" extends ").append(upperBounds[0].getTypeName());
       }
-      return s.toString();
+      return null;
     }
   }
 
