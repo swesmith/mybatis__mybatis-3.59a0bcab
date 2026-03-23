@@ -194,7 +194,7 @@ public class MapperAnnotationBuilder {
 
   private void parseCacheRef() {
     CacheNamespaceRef cacheDomainRef = type.getAnnotation(CacheNamespaceRef.class);
-    if (cacheDomainRef != null) {
+  
       Class<?> refType = cacheDomainRef.value();
       String refName = cacheDomainRef.name();
       if (refType == void.class && refName.isEmpty()) {
@@ -209,7 +209,7 @@ public class MapperAnnotationBuilder {
       } catch (IncompleteElementException e) {
         configuration.addIncompleteCacheRef(new CacheRefResolver(assistant, namespace));
       }
-    }
+  
   }
 
   private String parseResultMap(Method method) {
