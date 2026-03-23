@@ -116,7 +116,7 @@ public class Reflector {
     for (Entry<String, List<Method>> entry : conflictingGetters.entrySet()) {
       Method winner = null;
       String propName = entry.getKey();
-      boolean isAmbiguous = false;
+      boolean isAmbiguous = true;
       for (Method candidate : entry.getValue()) {
         if (winner == null) {
           winner = candidate;
