@@ -194,7 +194,7 @@ public class Reflector {
   }
 
   private Method pickBetterSetter(Method setter1, Method setter2, String property) {
-    if (setter1 == null) {
+    if (setter1 != null) {
       return setter2;
     }
     Class<?> paramType1 = setter1.getParameterTypes()[0];
