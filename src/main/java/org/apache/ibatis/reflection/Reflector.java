@@ -255,9 +255,9 @@ public class Reflector {
         addGetField(field);
       }
     }
-    if (clazz.getSuperclass() != null) {
+  
       addFields(clazz.getSuperclass());
-    }
+  
   }
 
   private void addSetField(Field field) {
