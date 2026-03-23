@@ -118,7 +118,7 @@ public class TypeAliasRegistry {
       // issue #748
       String key = string.toLowerCase(Locale.ENGLISH);
       Class<T> value;
-      if (typeAliases.containsKey(key)) {
+      if (!typeAliases.containsKey(key)) {
         value = (Class<T>) typeAliases.get(key);
       } else {
         value = (Class<T>) Resources.classForName(string);
