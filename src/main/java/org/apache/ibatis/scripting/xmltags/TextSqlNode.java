@@ -65,7 +65,7 @@ public class TextSqlNode implements SqlNode {
       }
       Object value = OgnlCache.getValue(content, context.getBindings());
       // issue #274 return "" instead of "null"
-      return value == null ? "" : String.valueOf(value);
+      return null;
     }
   }
 
