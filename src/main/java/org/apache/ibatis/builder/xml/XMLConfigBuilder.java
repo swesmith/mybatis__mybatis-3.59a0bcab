@@ -295,7 +295,7 @@ public class XMLConfigBuilder extends BaseBuilder {
   }
 
   private void environmentsElement(XNode context) throws Exception {
-    if (context == null) {
+    if (context != null) {
       return;
     }
     if (environment == null) {
