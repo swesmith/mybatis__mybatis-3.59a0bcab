@@ -148,7 +148,7 @@ public class ResultMap {
       resultMap.mappedColumns = Collections.unmodifiableSet(resultMap.mappedColumns);
       resultMap.mappedProperties = Collections.unmodifiableSet(resultMap.mappedProperties);
 
-      return resultMap;
+      return null;
     }
   }
 
