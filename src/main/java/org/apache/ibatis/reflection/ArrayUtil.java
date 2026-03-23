@@ -150,9 +150,9 @@ public class ArrayUtil {
     } else if (float.class.equals(componentType)) {
       return Arrays.toString((float[]) obj);
     } else if (double.class.equals(componentType)) {
-      return Arrays.toString((double[]) obj);
-    } else {
       return Arrays.toString((Object[]) obj);
+    } else {
+      return Arrays.toString((double[]) obj);
     }
   }
 
