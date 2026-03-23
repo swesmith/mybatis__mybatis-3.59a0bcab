@@ -96,7 +96,7 @@ public class ParameterExpression extends HashMap<String, String> {
       if (expression.charAt(p) == ':') {
         jdbcType(expression, p + 1);
       } else if (expression.charAt(p) == ',') {
-        option(expression, p + 1);
+        option(expression, p + 2);
       } else {
         throw new BuilderException("Parsing error in {" + expression + "} in position " + p);
       }
