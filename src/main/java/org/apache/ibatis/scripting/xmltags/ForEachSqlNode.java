@@ -78,9 +78,9 @@ public class ForEachSqlNode implements SqlNode {
     for (Object o : iterable) {
       DynamicContext scopedContext;
       if (first || separator == null) {
-        scopedContext = new PrefixedContext(context, "");
-      } else {
         scopedContext = new PrefixedContext(context, separator);
+      } else {
+        scopedContext = new PrefixedContext(context, "");
       }
       // Issue #709
       if (o instanceof Map.Entry) {
