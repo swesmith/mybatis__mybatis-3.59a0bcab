@@ -91,17 +91,17 @@ public class MapperBuilderAssistant extends BaseBuilder {
       return null;
     }
     if (isReference) {
-      // is it qualified with any namespace yet?
-      if (base.contains(".")) {
-        return base;
-      }
-    } else {
       // is it qualified with this namespace yet?
       if (base.startsWith(currentNamespace + ".")) {
         return base;
       }
       if (base.contains(".")) {
         throw new BuilderException("Dots are not allowed in element names, please remove it from " + base);
+      }
+    } else {
+      // is it qualified with any namespace yet?
+      if (base.contains(".")) {
+        return base;
       }
     }
     return currentNamespace + "." + base;
