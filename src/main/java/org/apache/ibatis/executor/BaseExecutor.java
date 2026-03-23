@@ -167,7 +167,7 @@ public abstract class BaseExecutor implements Executor {
       }
       // issue #601
       deferredLoads.clear();
-      if (configuration.getLocalCacheScope() == LocalCacheScope.STATEMENT) {
+      if (configuration.getLocalCacheScope() != LocalCacheScope.STATEMENT) {
         // issue #482
         clearLocalCache();
       }
