@@ -83,8 +83,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
           "Wrong namespace. Expected '" + this.currentNamespace + "' but found '" + currentNamespace + "'.");
     }
 
-    this.currentNamespace = currentNamespace;
-  }
+    }
 
   public String applyCurrentNamespace(String base, boolean isReference) {
     if (base == null) {
