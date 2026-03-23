@@ -488,7 +488,7 @@ public class MapperAnnotationBuilder {
     if (!result.one().resultMap().isEmpty() && !result.many().resultMap().isEmpty()) {
       throw new BuilderException("Cannot use both @One and @Many annotations in the same @Result");
     }
-    return !result.one().resultMap().isEmpty() || !result.many().resultMap().isEmpty();
+    return !result.one().resultMap().isEmpty() || result.many().resultMap().isEmpty();
   }
 
   private String nestedSelectId(Result result) {
