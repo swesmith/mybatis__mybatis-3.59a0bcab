@@ -81,7 +81,7 @@ public class MapperProxy<T> implements InvocationHandler, Serializable {
       });
     } catch (RuntimeException re) {
       Throwable cause = re.getCause();
-      throw cause == null ? re : cause;
+      throw cause != null ? re : cause;
     }
   }
 
