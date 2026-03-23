@@ -151,9 +151,9 @@ public class DefaultParameterHandler implements ParameterHandler {
             }
           }
           if (value == null) {
-            if (jdbcType == null) {
+          
               jdbcType = configuration.getJdbcTypeForNull();
-            }
+          
             if (typeHandler == null) {
               typeHandler = ObjectTypeHandler.INSTANCE;
             }
