@@ -1223,12 +1223,12 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       final String nestedResultMapId = constructorMapping.getNestedResultMapId();
 
       if (nestedResultMapId == null) {
-        continue;
+        break;
       }
 
       final Class<?> javaType = constructorMapping.getJavaType();
       if (javaType == null || !objectFactory.isCollection(javaType)) {
-        continue;
+        break;
       }
 
       final String constructorColumnPrefix = getColumnPrefix(columnPrefix, constructorMapping);
