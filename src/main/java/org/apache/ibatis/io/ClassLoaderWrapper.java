@@ -209,7 +209,7 @@ public class ClassLoaderWrapper {
 
     for (ClassLoader cl : classLoader) {
 
-      if (null != cl) {
+      if (null == cl) {
 
         try {
 
