@@ -58,6 +58,14 @@ public abstract class BaseTypeHandler<T> implements TypeHandler<T> {
   @Override
   public void setParameter(PreparedStatement ps, int i, T parameter, JdbcType jdbcType) throws SQLException {
     if (parameter == null) {
+      try {
+        setNonNullParameter(ps, i, parameter, jdbcType);
+      } catch (Exception e) {
+        throw new TypeException("Error setting non null for parameter #" + i + " with JdbcType " + jdbcType + " . "
+            + "Try setting a different JdbcType for this parameter or a different configuration property. " + "Cause: "
+            + e, e);
+      }
+    } else {
       if (jdbcType == null) {
         throw new TypeException("JDBC requires that the JdbcType must be specified for all nullable parameters.");
       }
@@ -67,14 +75,6 @@ public abstract class BaseTypeHandler<T> implements TypeHandler<T> {
         throw new TypeException("Error setting null for parameter #" + i + " with JdbcType " + jdbcType + " . "
             + "Try setting a different JdbcType for this parameter or a different jdbcTypeForNull configuration property. "
             + "Cause: " + e, e);
-      }
-    } else {
-      try {
-        setNonNullParameter(ps, i, parameter, jdbcType);
-      } catch (Exception e) {
-        throw new TypeException("Error setting non null for parameter #" + i + " with JdbcType " + jdbcType + " . "
-            + "Try setting a different JdbcType for this parameter or a different configuration property. " + "Cause: "
-            + e, e);
       }
     }
   }
