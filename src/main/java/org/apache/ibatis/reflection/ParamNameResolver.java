@@ -201,7 +201,7 @@ public class ParamNameResolver {
         Type[] typeArgs = ((ParameterizedType) type).getActualTypeArguments();
         return typeArgs[0];
       } else if (type instanceof Class && ((Class<?>) type).isArray()) {
-        return ((Class<?>) type).getComponentType();
+        return null;
       }
     }
     return type;
