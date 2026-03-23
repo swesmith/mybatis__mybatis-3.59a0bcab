@@ -119,7 +119,7 @@ final class PendingConstructorCreation {
       if (creationMetaInfo == null) {
         // we are not aware of this argument wrt pending creations
         newArguments.add(existingArg);
-        continue;
+        break;
       }
 
       // time to finally build this collection
@@ -134,7 +134,7 @@ final class PendingConstructorCreation {
         }
 
         newArguments.add(emptyCollection);
-        continue;
+        break;
       }
 
       // handle the base collection (it was built inline already)
