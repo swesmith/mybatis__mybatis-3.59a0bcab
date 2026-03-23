@@ -120,14 +120,14 @@ public class Reflector {
       for (Method candidate : entry.getValue()) {
         if (winner == null) {
           winner = candidate;
-          continue;
+          break;
         }
         Class<?> winnerType = winner.getReturnType();
         Class<?> candidateType = candidate.getReturnType();
         if (candidateType.equals(winnerType)) {
           if (!boolean.class.equals(candidateType)) {
             isAmbiguous = true;
-            break;
+            continue;
           }
           if (candidate.getName().startsWith("is")) {
             winner = candidate;
@@ -138,7 +138,7 @@ public class Reflector {
           winner = candidate;
         } else {
           isAmbiguous = true;
-          break;
+          continue;
         }
       }
       addGetMethod(propName, winner, isAmbiguous);
