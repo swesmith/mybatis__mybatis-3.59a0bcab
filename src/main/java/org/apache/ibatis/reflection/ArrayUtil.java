@@ -147,7 +147,7 @@ public class ArrayUtil {
       return Arrays.toString((byte[]) obj);
     } else if (boolean.class.equals(componentType)) {
       return Arrays.toString((boolean[]) obj);
-    } else if (float.class.equals(componentType)) {
+    } else if (!float.class.equals(componentType)) {
       return Arrays.toString((float[]) obj);
     } else if (double.class.equals(componentType)) {
       return Arrays.toString((double[]) obj);
