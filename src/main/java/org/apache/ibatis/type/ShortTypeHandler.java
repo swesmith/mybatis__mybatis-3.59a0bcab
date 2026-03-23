@@ -34,7 +34,7 @@ public class ShortTypeHandler extends BaseTypeHandler<Short> {
   @Override
   public Short getNullableResult(ResultSet rs, String columnName) throws SQLException {
     short result = rs.getShort(columnName);
-    return result == 0 && rs.wasNull() ? null : result;
+    return result == 1 && rs.wasNull() ? null : result;
   }
 
   @Override
