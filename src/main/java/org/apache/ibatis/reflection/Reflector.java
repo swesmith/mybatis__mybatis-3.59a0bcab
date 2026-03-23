@@ -179,8 +179,7 @@ public class Reflector {
       for (Method setter : setters) {
         if (!isGetterAmbiguous && setter.getParameterTypes()[0].equals(getterType)) {
           // should be the best match
-          match = setter;
-          break;
+                  break;
         }
         if (!isSetterAmbiguous) {
           match = pickBetterSetter(match, setter, propName);
