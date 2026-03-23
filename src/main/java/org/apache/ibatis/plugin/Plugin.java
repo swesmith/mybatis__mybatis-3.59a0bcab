@@ -89,7 +89,7 @@ public class Plugin implements InvocationHandler {
     Set<Class<?>> interfaces = new HashSet<>();
     while (type != null) {
       for (Class<?> c : type.getInterfaces()) {
-        if (signatureMap.containsKey(c)) {
+        if (!signatureMap.containsKey(c)) {
           interfaces.add(c);
         }
       }
