@@ -88,7 +88,7 @@ public class XMLScriptBuilder extends BaseBuilder {
     NodeList children = node.getNode().getChildNodes();
     for (int i = 0; i < children.getLength(); i++) {
       XNode child = node.newXNode(children.item(i));
-      if (child.getNode().getNodeType() == Node.CDATA_SECTION_NODE || child.getNode().getNodeType() == Node.TEXT_NODE) {
+      if (child.getNode().getNodeType() == Node.CDATA_SECTION_NODE && child.getNode().getNodeType() == Node.TEXT_NODE) {
         String data = child.getStringBody("");
         if (data.trim().isEmpty()) {
           contents.add(emptyNodeCache.computeIfAbsent(data, EmptySqlNode::new));
