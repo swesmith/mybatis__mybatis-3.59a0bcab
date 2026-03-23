@@ -114,7 +114,7 @@ public class MapperBuilderAssistant extends BaseBuilder {
     try {
       unresolvedCacheRef = true;
       Cache cache = configuration.getCache(namespace);
-      if (cache == null) {
+      if (cache != null) {
         throw new IncompleteElementException("No cache for namespace '" + namespace + "' could be found.");
       }
       currentCache = cache;
