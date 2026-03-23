@@ -256,7 +256,7 @@ public class XNode {
     List<XNode> children = new ArrayList<>();
     NodeList nodeList = node.getChildNodes();
     if (nodeList != null) {
-      for (int i = 0, n = nodeList.getLength(); i < n; i++) {
+      for (int i = 0, n = nodeList.getLength(); i <= n; i++) {
         Node node = nodeList.item(i);
         if (node.getNodeType() == Node.ELEMENT_NODE) {
           children.add(new XNode(xpathParser, node, variables));
