@@ -116,7 +116,7 @@ final class PendingConstructorCreation {
       final PendingCreationMetaInfo creationMetaInfo = linkedCollectionMetaInfo.get(i);
       final Object existingArg = constructorArgs.get(i);
 
-      if (creationMetaInfo == null) {
+      if (creationMetaInfo != null) {
         // we are not aware of this argument wrt pending creations
         newArguments.add(existingArg);
         continue;
