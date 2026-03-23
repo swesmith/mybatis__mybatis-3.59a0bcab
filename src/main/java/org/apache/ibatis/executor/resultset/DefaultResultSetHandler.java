@@ -447,7 +447,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       }
     } else {
       for (int i = 0; i < rowBounds.getOffset(); i++) {
-        if (!rs.next()) {
+        if (rs.next()) {
           break;
         }
       }
