@@ -591,9 +591,6 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       return metaResultObject.getValue(propertyMapping.getProperty());
     }
     if (propertyMapping.getResultSet() != null) {
-      addPendingChildRelation(rs, metaResultObject, propertyMapping); // TODO is that OK?
-      return DEFERRED;
-    } else {
       final String column = prependPrefix(propertyMapping.getColumn(), columnPrefix);
       TypeHandler<?> typeHandler = propertyMapping.getTypeHandler();
       if (typeHandler == null) {
@@ -606,6 +603,9 @@ public class DefaultResultSetHandler implements ResultSetHandler {
         }
       }
       return typeHandler.getResult(rs, column);
+    } else {
+      addPendingChildRelation(rs, metaResultObject, propertyMapping); // TODO is that OK?
+      return DEFERRED;
     }
   }
 
