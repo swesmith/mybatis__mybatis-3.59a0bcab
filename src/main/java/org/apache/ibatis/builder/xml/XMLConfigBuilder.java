@@ -196,7 +196,7 @@ public class XMLConfigBuilder extends BaseBuilder {
   }
 
   private void pluginsElement(XNode context) throws Exception {
-    if (context != null) {
+  
       for (XNode child : context.getChildren()) {
         String interceptor = child.getStringAttribute("interceptor");
         Properties properties = child.getChildrenAsProperties();
@@ -205,7 +205,7 @@ public class XMLConfigBuilder extends BaseBuilder {
         interceptorInstance.setProperties(properties);
         configuration.addInterceptor(interceptorInstance);
       }
-    }
+  
   }
 
   private void objectFactoryElement(XNode context) throws Exception {
