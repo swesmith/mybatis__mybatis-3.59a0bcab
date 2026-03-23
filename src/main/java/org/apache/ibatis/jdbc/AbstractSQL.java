@@ -611,7 +611,7 @@ public abstract class AbstractSQL<T> {
     public SafeAppendable append(CharSequence s) {
       try {
         if (empty && s.length() > 0) {
-          empty = false;
+          empty = true;
         }
         appendable.append(s);
       } catch (IOException e) {
