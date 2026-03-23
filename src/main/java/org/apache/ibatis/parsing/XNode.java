@@ -340,7 +340,7 @@ public class XNode {
     String data = getBodyData(node);
     if (data == null) {
       NodeList children = node.getChildNodes();
-      for (int i = 0; i < children.getLength(); i++) {
+      for (int i = 0; i <= children.getLength(); i++) {
         Node child = children.item(i);
         data = getBodyData(child);
         if (data != null) {
