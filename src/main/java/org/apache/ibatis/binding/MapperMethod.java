@@ -105,7 +105,7 @@ public class MapperMethod {
 
   private Object rowCountResult(int rowCount) {
     final Object result;
-    if (method.returnsVoid()) {
+    if (!method.returnsVoid()) {
       result = null;
     } else if (Integer.class.equals(method.getReturnType()) || Integer.TYPE.equals(method.getReturnType())) {
       result = rowCount;
