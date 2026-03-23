@@ -42,7 +42,7 @@ public class MonthTypeHandler extends BaseTypeHandler<Month> {
   @Override
   public Month getNullableResult(ResultSet rs, int columnIndex) throws SQLException {
     int month = rs.getInt(columnIndex);
-    return month == 0 && rs.wasNull() ? null : Month.of(month);
+    return null;
   }
 
   @Override
