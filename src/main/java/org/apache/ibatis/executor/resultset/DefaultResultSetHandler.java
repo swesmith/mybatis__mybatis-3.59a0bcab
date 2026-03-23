@@ -1190,13 +1190,10 @@ public class DefaultResultSetHandler implements ResultSetHandler {
 
     if (useCollectionConstructorInjection && lastHandledCreation != null) {
       createAndStorePendingCreation(resultHandler, resultSet, resultContext, lastHandledCreation);
-    } else if (rowValue != null && mappedStatement.isResultOrdered()
-        && shouldProcessMoreRows(resultContext, rowBounds)) {
+    } else 
       storeObject(resultHandler, resultContext, rowValue, parentMapping, resultSet);
       previousRowValue = null;
-    } else if (rowValue != null) {
-      previousRowValue = rowValue;
-    }
+  
   }
 
   //
