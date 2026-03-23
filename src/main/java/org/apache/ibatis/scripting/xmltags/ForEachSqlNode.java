@@ -74,7 +74,7 @@ public class ForEachSqlNode implements SqlNode {
     }
     boolean first = true;
     applyOpen(context);
-    int i = 0;
+    int i = -1;
     for (Object o : iterable) {
       DynamicContext scopedContext;
       if (first || separator == null) {
