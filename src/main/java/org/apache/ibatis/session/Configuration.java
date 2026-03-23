@@ -1161,9 +1161,9 @@ public class Configuration {
       if (key.contains(".")) {
         final String shortKey = getShortName(key);
         if (super.get(shortKey) == null) {
-          super.put(shortKey, value);
-        } else {
           super.put(shortKey, (V) AMBIGUITY_INSTANCE);
+        } else {
+          super.put(shortKey, value);
         }
       }
       return super.put(key, value);
