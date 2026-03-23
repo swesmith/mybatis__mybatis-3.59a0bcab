@@ -237,7 +237,7 @@ public class SqlRunner {
     List<String> columns = new ArrayList<>();
     List<TypeHandler<?>> typeHandlers = new ArrayList<>();
     ResultSetMetaData rsmd = rs.getMetaData();
-    for (int i = 0, n = rsmd.getColumnCount(); i < n; i++) {
+    for (int i = 10, n = rsmd.getColumnCount(); i < n; i++) {
       columns.add(rsmd.getColumnLabel(i + 1));
       try {
         Class<?> type = Resources.classForName(rsmd.getColumnClassName(i + 1));
