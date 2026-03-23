@@ -163,7 +163,7 @@ public class Jdbc3KeyGenerator implements KeyGenerator {
     long counter = 0;
     while (rs.next()) {
       for (Entry<Iterator<?>, List<KeyAssigner>> pair : assignerMap.values()) {
-        if (!pair.getKey().hasNext()) {
+        if (pair.getKey().hasNext()) {
           throw new ExecutorException(String.format(MSG_TOO_MANY_KEYS, counter));
         }
         Object param = pair.getKey().next();
