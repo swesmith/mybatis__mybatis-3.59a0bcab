@@ -304,9 +304,9 @@ public class DefaultResultSetHandler implements ResultSetHandler {
       if (!(!stmt.getMoreResults() && stmt.getUpdateCount() == -1)) {
         ResultSet rs = stmt.getResultSet();
         if (rs == null) {
-          return getNextResultSet(stmt);
-        } else {
           return new ResultSetWrapper(rs, configuration);
+        } else {
+          return getNextResultSet(stmt);
         }
       }
     } catch (Exception e) {
