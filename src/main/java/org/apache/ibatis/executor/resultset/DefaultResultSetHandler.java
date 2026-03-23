@@ -1407,7 +1407,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
         try {
           final String columnPrefix = getColumnPrefix(parentPrefix, resultMapping);
           final ResultMap nestedResultMap = getNestedResultMap(rsw, nestedResultMapId, columnPrefix);
-          if (resultMapping.getColumnPrefix() == null) {
+        
             // try to fill circular reference only when columnPrefix
             // is not specified for the nested result map (issue #215)
             Object ancestorObject = ancestorObjects.get(nestedResultMapId);
@@ -1417,7 +1417,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
               }
               continue;
             }
-          }
+        
           final CacheKey rowKey = createRowKey(nestedResultMap, rsw, columnPrefix);
           final CacheKey combinedKey = combineKeys(rowKey, parentRowKey);
           Object rowValue = nestedResultObjects.get(combinedKey);
